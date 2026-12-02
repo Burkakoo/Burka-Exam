@@ -1,4 +1,5 @@
 import { User } from "../models/User.js";
+import { RefreshToken } from "../models/RefreshToken.js";
 
 export async function listUsers(request, response) {
   try {
@@ -145,6 +146,61 @@ export async function createStaffUser(request, response) {
   } catch (error) {
     console.error(error);
     return response.status(500).json({ error: error.message || "Failed to create staff account." });
+  }
+}
+
+export async function updateUserEmail(request, response) {
+  try {
+    const { id } = request.params;
+    const { email, verifyNow } = request.body;
+
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return response.status(400).json({ error: "Please provide a valid email address." });
+    }
+
+    const existing = await User.findOne({ email: normalizedEmail, _id: { $ne: id } });
+    if (existing) {
+      return response.status(409).json({ error: "Another user is already registered with this email." });
+    }
+
+    const updates = { email: normalizedEmail };
+    if (verifyNow === true) {
+      updates.emailVerified = true;
+      updates.status = "active";
+      updates.verificationOTP = undefined;
+      updates.verificationOTPExpiresAt = undefined;
+    }
+
+    const user = await User.findByIdAndUpdate(id, { $set: updates }, { new: true }).select("-passwordHash");
+    if (!user) {
+      return response.status(404).json({ error: "User not found." });
+    }
+
+    return response.json({ user });
+  } catch (error) {
+    console.error(error);
+    return response.status(500).json({ error: "Failed to update user email." });
+  }
+}
+
+export async function deleteUser(request, response) {
+  try {
+    const { id } = request.params;
+    if (String(id) === String(request.user?._id)) {
+      return response.status(400).json({ error: "You cannot delete your own active admin account." });
+    }
+
+    const user = await User.findByIdAndDelete(id);
+    if (!user) {
+      return response.status(404).json({ error: "User not found." });
+    }
+
+    await RefreshToken.deleteMany({ userId: id });
+    return response.status(204).send();
+  } catch (error) {
+    console.error(error);
+    return response.status(500).json({ error: "Failed to delete user account." });
   }
 }
 

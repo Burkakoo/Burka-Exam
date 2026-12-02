@@ -1,21 +1,31 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Animated, Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Button } from "../components/Button.js";
+import { Input } from "../components/Input.js";
 import { Notice } from "../components/Notice.js";
 import { Icon } from "../components/Icon.js";
-import { verifyEmail, resendVerification } from "../services/api.js";
+import { verifyEmail, resendVerification, updatePendingEmail } from "../services/api.js";
 import { COLORS, RADIUS, SPACING, SHADOW } from "../utils/theme.js";
 
 const OTP_LENGTH = 6;
 const RESEND_COOLDOWN = 60; // seconds
 
-export function VerifyEmailScreen({ email, onVerified, onBack }) {
+export function VerifyEmailScreen({ email, password: initialPassword = "", onEmailUpdated, onVerified, onBack }) {
+  const [activeEmail, setActiveEmail] = useState(email);
   const [otp, setOtp] = useState(Array(OTP_LENGTH).fill(""));
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(RESEND_COOLDOWN);
   const [resendLoading, setResendLoading] = useState(false);
+  const [editingEmail, setEditingEmail] = useState(false);
+  const [newEmail, setNewEmail] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState(initialPassword);
+  const [updatingEmail, setUpdatingEmail] = useState(false);
+
+  useEffect(() => {
+    setActiveEmail(email);
+  }, [email]);
 
   const inputRefs = useRef([]);
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -83,7 +93,7 @@ export function VerifyEmailScreen({ email, onVerified, onBack }) {
     setSuccess("");
     setLoading(true);
     try {
-      const result = await verifyEmail(email, code);
+      const result = await verifyEmail(activeEmail, code);
       setSuccess("Email verified successfully!");
       setTimeout(() => onVerified(result.user), 800);
     } catch (err) {
@@ -100,7 +110,7 @@ export function VerifyEmailScreen({ email, onVerified, onBack }) {
     setError("");
     setResendLoading(true);
     try {
-      await resendVerification(email);
+      await resendVerification(activeEmail);
       setSuccess("A new verification code has been sent to your email.");
       setResendCooldown(RESEND_COOLDOWN);
       setOtp(Array(OTP_LENGTH).fill(""));
@@ -112,7 +122,38 @@ export function VerifyEmailScreen({ email, onVerified, onBack }) {
     }
   }
 
-  const maskedEmail = email.replace(/(.{2})(.*)(@.*)/, "$1***$3");
+  async function handleChangeEmail() {
+    setError("");
+    setSuccess("");
+    const cleanedEmail = newEmail.trim().toLowerCase();
+    if (!cleanedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (!confirmPassword) {
+      setError("Please enter your account password to update your email.");
+      return;
+    }
+
+    setUpdatingEmail(true);
+    try {
+      const res = await updatePendingEmail(activeEmail, cleanedEmail, confirmPassword);
+      const updated = res?.email || cleanedEmail;
+      setActiveEmail(updated);
+      if (onEmailUpdated) onEmailUpdated(updated);
+      setEditingEmail(false);
+      setNewEmail("");
+      setOtp(Array(OTP_LENGTH).fill(""));
+      setResendCooldown(RESEND_COOLDOWN);
+      setSuccess(`Email updated! A new verification code has been sent to ${updated}.`);
+    } catch (err) {
+      setError(err.message || "Failed to update email address.");
+    } finally {
+      setUpdatingEmail(false);
+    }
+  }
+
+  const maskedEmail = String(activeEmail || "").replace(/(.{2})(.*)(@.*)/, "$1***$3");
 
   return (
     <View style={styles.container}>
@@ -167,6 +208,57 @@ export function VerifyEmailScreen({ email, onVerified, onBack }) {
             </TouchableOpacity>
           )}
         </View>
+
+        {/* Change mistyped email */}
+        {editingEmail ? (
+          <View style={styles.changeEmailBox}>
+            <Input
+              autoCapitalize="none"
+              keyboardType="email-address"
+              label="Correct Email Address"
+              onChangeText={setNewEmail}
+              placeholder="name@gmail.com"
+              value={newEmail}
+            />
+            {!initialPassword && (
+              <Input
+                label="Account Password"
+                onChangeText={setConfirmPassword}
+                placeholder="Enter your password"
+                secureTextEntry
+                value={confirmPassword}
+              />
+            )}
+            <View style={styles.changeEmailActions}>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                onPress={() => {
+                  setEditingEmail(false);
+                  setError("");
+                }}
+                style={styles.cancelEditBtn}
+              >
+                <Text style={styles.cancelEditText}>Cancel</Text>
+              </TouchableOpacity>
+              <Button loading={updatingEmail} onPress={handleChangeEmail} style={styles.saveEmailBtn}>
+                Send to New Email
+              </Button>
+            </View>
+          </View>
+        ) : (
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => {
+              setNewEmail(activeEmail);
+              setError("");
+              setEditingEmail(true);
+            }}
+            style={styles.changeEmailToggle}
+          >
+            <Icon name="create-outline" size={15} color={COLORS.primary} />
+            <Text style={styles.changeEmailToggleText}>Wrong email? Fix email address</Text>
+          </TouchableOpacity>
+        )}
 
         {/* Back */}
         <TouchableOpacity activeOpacity={0.7} onPress={onBack} style={styles.backBtn}>
@@ -276,5 +368,44 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: COLORS.textMuted,
     fontWeight: "600"
+  },
+  changeEmailToggle: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 5,
+    paddingVertical: SPACING.xs,
+    marginBottom: SPACING.xs
+  },
+  changeEmailToggleText: {
+    fontSize: 13,
+    color: COLORS.primary,
+    fontWeight: "700"
+  },
+  changeEmailBox: {
+    backgroundColor: COLORS.surfaceMuted,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: SPACING.md,
+    marginBottom: SPACING.sm
+  },
+  changeEmailActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 10
+  },
+  cancelEditBtn: {
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: SPACING.xs
+  },
+  cancelEditText: {
+    fontSize: 13,
+    color: COLORS.textMuted,
+    fontWeight: "700"
+  },
+  saveEmailBtn: {
+    minWidth: 145
   }
 });

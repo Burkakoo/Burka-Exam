@@ -19,10 +19,22 @@ export const registerUser = asyncHandler(async (request, response) => {
   }
 
   const normalizedEmail = String(email).trim().toLowerCase();
+  const normalizedPhone = phoneNumber && String(phoneNumber).trim() ? String(phoneNumber).trim() : undefined;
   const existingUser = await User.findOne({ email: normalizedEmail });
 
   if (existingUser) {
     throw new ConflictError("User already exists with this email.");
+  }
+
+  if (normalizedPhone) {
+    const existingPhoneUser = await User.findOne({ phoneNumber: normalizedPhone });
+    if (existingPhoneUser) {
+      if (existingPhoneUser.status === "pending" && !existingPhoneUser.emailVerified) {
+        await User.updateOne({ _id: existingPhoneUser._id }, { $unset: { phoneNumber: 1 } });
+      } else {
+        throw new ConflictError("User already exists with this phone number.");
+      }
+    }
   }
 
   const passwordHash = await User.hashPassword(password);
@@ -32,7 +44,7 @@ export const registerUser = asyncHandler(async (request, response) => {
     const user = await User.create({
       email: normalizedEmail,
       displayName,
-      phoneNumber,
+      phoneNumber: normalizedPhone,
       passwordHash,
       role: "student",
       stream: ["natural", "social"].includes(stream) ? stream : "natural",
@@ -73,7 +85,7 @@ export const registerUser = asyncHandler(async (request, response) => {
   const user = await User.create({
     email: normalizedEmail,
     displayName,
-    phoneNumber,
+    phoneNumber: normalizedPhone,
     passwordHash,
     role: "student",
     stream: ["natural", "social"].includes(stream) ? stream : "natural",
@@ -225,6 +237,64 @@ export const resendVerificationOTP = asyncHandler(async (request, response) => {
   }
 
   return response.json({ message: "If that email is registered, a new verification code has been sent." });
+});
+
+export const updatePendingEmail = asyncHandler(async (request, response) => {
+  const { currentEmail, newEmail, password } = request.body;
+
+  if (!currentEmail || !newEmail || !password) {
+    throw new ValidationError("Current email, new email, and password are required.");
+  }
+
+  const normalizedCurrent = String(currentEmail).trim().toLowerCase();
+  const normalizedNew = String(newEmail).trim().toLowerCase();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedNew)) {
+    throw new ValidationError("Please enter a valid new email address.");
+  }
+
+  if (normalizedCurrent === normalizedNew) {
+    throw new ValidationError("New email must be different from your current email.");
+  }
+
+  const user = await User.findOne({ email: normalizedCurrent }).select("+passwordHash");
+  if (!user) {
+    throw new AuthenticationError("Invalid email or password.");
+  }
+
+  const isMatch = await user.comparePassword(password);
+  if (!isMatch) {
+    throw new AuthenticationError("Invalid email or password.");
+  }
+
+  if (user.emailVerified || user.status !== "pending") {
+    throw new ValidationError("This account is already verified. Please sign in and update your email in Profile.");
+  }
+
+  const conflict = await User.findOne({ email: normalizedNew, _id: { $ne: user._id } });
+  if (conflict) {
+    throw new ConflictError("Another account is already registered with this email address.");
+  }
+
+  const otp = generateOTP();
+  const otpExpiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
+
+  user.email = normalizedNew;
+  user.verificationOTP = otp;
+  user.verificationOTPExpiresAt = otpExpiresAt;
+  await user.save();
+
+  sendVerificationEmail(normalizedNew, otp, user.displayName).catch((err) => {
+    logger.error("Failed to send verification email after pending email update", {
+      userId: user._id,
+      error: err.message
+    });
+  });
+
+  return response.json({
+    message: "Email updated. A new verification code has been sent to your corrected email.",
+    email: user.email
+  });
 });
 
 export const forgotPassword = asyncHandler(async (request, response) => {

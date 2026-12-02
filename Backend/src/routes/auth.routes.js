@@ -10,6 +10,7 @@ import {
   resendVerificationOTP,
   resetPassword,
   updatePassword,
+  updatePendingEmail,
   updateProfile,
   updateStream,
   verifyEmail,
@@ -25,6 +26,7 @@ router.post("/register", authRateLimit, registerUser);
 router.post("/login", authRateLimit, loginUser);
 router.post("/verify-email", authRateLimit, verifyEmail);
 router.post("/resend-verification", authRateLimit, resendVerificationOTP);
+router.post("/update-pending-email", authRateLimit, updatePendingEmail);
 router.post("/forgot-password", authRateLimit, forgotPassword);
 router.post("/verify-reset-otp", authRateLimit, verifyResetOTP);
 router.post("/reset-password", authRateLimit, resetPassword);

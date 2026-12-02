@@ -66,6 +66,11 @@ export function AuthScreen({ onLoginSuccess }) {
     return (
       <VerifyEmailScreen
         email={pendingVerificationEmail}
+        password={password}
+        onEmailUpdated={(updatedEmail) => {
+          setPendingVerificationEmail(updatedEmail);
+          setEmail(updatedEmail);
+        }}
         onVerified={(user) => onLoginSuccess(user)}
         onBack={() => {
           setScreen("auth");

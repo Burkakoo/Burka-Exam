@@ -284,6 +284,13 @@ export async function resendVerification(email) {
   });
 }
 
+export async function updatePendingEmail(currentEmail, newEmail, password) {
+  return await request("/auth/update-pending-email", {
+    method: "POST",
+    body: JSON.stringify({ currentEmail, newEmail, password })
+  });
+}
+
 export async function forgotPassword(email) {
   return await request("/auth/forgot-password", {
     method: "POST",

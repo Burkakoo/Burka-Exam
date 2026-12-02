@@ -2056,6 +2056,8 @@ function UsersPage() {
     phoneNumber: ""
   });
   const [creating, setCreating] = useState(false);
+  const [editEmailModal, setEditEmailModal] = useState(null);
+  const [savingEmail, setSavingEmail] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -2131,6 +2133,41 @@ function UsersPage() {
       setMsg({ text: err.message, type: "error" });
     } finally {
       setCreating(false);
+    }
+  }
+
+  async function handleSaveUserEmail(e) {
+    e.preventDefault();
+    if (!editEmailModal) return;
+    setSavingEmail(true);
+    try {
+      await apiRequest(`/users/${editEmailModal.userId}/email`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          email: editEmailModal.email,
+          verifyNow: editEmailModal.verifyNow
+        })
+      });
+      setMsg({ text: `Updated email to ${editEmailModal.email.trim().toLowerCase()}.`, type: "success" });
+      setEditEmailModal(null);
+      load();
+    } catch (err) {
+      setMsg({ text: err.message, type: "error" });
+    } finally {
+      setSavingEmail(false);
+    }
+  }
+
+  async function handleDeleteUser(u) {
+    if (!confirm(`Delete account for ${u.displayName} (${u.email})? This permanently removes the account so they can re-register with a new email.`)) {
+      return;
+    }
+    try {
+      await apiRequest(`/users/${u._id}`, { method: "DELETE" });
+      setMsg({ text: `Deleted account for ${u.email}.`, type: "success" });
+      load();
+    } catch (err) {
+      setMsg({ text: err.message, type: "error" });
     }
   }
 
@@ -2231,7 +2268,7 @@ function UsersPage() {
                       </td>
                       <td>{statusBadge(u.status)}</td>
                       <td>
-                        <div style={{ display: "flex", gap: 6 }}>
+                        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                           {!u.emailVerified && (
                             <button
                               className="btn btn-sm btn-primary"
@@ -2242,10 +2279,24 @@ function UsersPage() {
                             </button>
                           )}
                           <button
+                            className="btn btn-sm btn-secondary"
+                            onClick={() => setEditEmailModal({ userId: u._id, displayName: u.displayName, email: u.email, verifyNow: !u.emailVerified })}
+                            title="Fix mistyped email address"
+                          >
+                            Edit Email
+                          </button>
+                          <button
                             className={`btn btn-sm ${u.status === "active" ? "btn-secondary" : "btn-success"}`}
                             onClick={() => toggleStatus(u._id, u.status)}
                           >
                             {u.status === "active" ? "Suspend" : "Activate"}
+                          </button>
+                          <button
+                            className="btn btn-sm btn-danger"
+                            onClick={() => handleDeleteUser(u)}
+                            title="Delete user so they can re-register cleanly"
+                          >
+                            Delete
                           </button>
                         </div>
                       </td>
@@ -2319,6 +2370,39 @@ function UsersPage() {
             </button>
           </div>
         </form>
+      </Modal>
+
+      <Modal show={Boolean(editEmailModal)} onClose={() => setEditEmailModal(null)} title={`Edit Email · ${editEmailModal?.displayName || ""}`}>
+        {editEmailModal && (
+          <form onSubmit={handleSaveUserEmail}>
+            <div className="field">
+              <label>Corrected Email Address *</label>
+              <input
+                type="email"
+                required
+                placeholder="student@gmail.com"
+                value={editEmailModal.email}
+                onChange={e => setEditEmailModal({ ...editEmailModal, email: e.target.value })}
+              />
+            </div>
+            <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, fontSize: 13, cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(editEmailModal.verifyNow)}
+                onChange={e => setEditEmailModal({ ...editEmailModal, verifyNow: e.target.checked })}
+              />
+              <span>Also mark email as Verified and activate account</span>
+            </label>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 20 }}>
+              <button type="button" className="btn btn-secondary" onClick={() => setEditEmailModal(null)}>
+                Cancel
+              </button>
+              <button type="submit" className="btn btn-primary" disabled={savingEmail}>
+                {savingEmail ? "Saving…" : "Save Email"}
+              </button>
+            </div>
+          </form>
+        )}
       </Modal>
     </>
   );
