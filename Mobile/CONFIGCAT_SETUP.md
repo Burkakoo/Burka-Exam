@@ -19,9 +19,24 @@ practice remains available.
    | --- | --- | --- |
    | `maintenance_mode` | Boolean | `false` |
    | `maintenance_message` | Text | `We are carrying out maintenance. Please try again later.` |
+   | `minimum_app_version_code` | Number | `0` |
+   | `required_update_message` | Text | `Please update Burka Exam to continue.` |
+   | `update_download_url` | Text | `https://github.com/Burkakoo/Burka-Exam/releases/latest` |
 
 3. Set `maintenance_mode` to `true` and edit `maintenance_message` to put the
    app into maintenance mode. Set it back to `false` to reopen the app.
+4. To require an app update, set `minimum_app_version_code` to the Android
+   `versionCode` in `Mobile/app.json` for the release you want users to install.
+   For example, set it to `38` after Build 38 is published to require Build 37
+   and older installs to update. Set `required_update_message` to the text shown
+   on the blocking update screen and `update_download_url` to the APK download
+   page. Do not raise the minimum until that APK is available; older builds will
+   be blocked from using the app until updated.
+
+The app compares the configured minimum against its installed Android build
+version. The setting is checked on launch and refreshed about once per minute
+while the app is running. If ConfigCat is unreachable, the minimum defaults to
+`0`, so the app does not block users based on a missing remote value.
 
 ## Provide the SDK key to builds
 
