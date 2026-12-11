@@ -270,6 +270,10 @@ When you make changes:
 
 4. **Add changelog** in release notes
 
+ConfigCat settings such as maintenance mode can be changed without rebuilding
+the APK. See [Mobile/CONFIGCAT_SETUP.md](./Mobile/CONFIGCAT_SETUP.md) for SDK
+key setup and the available maintenance settings.
+
 ---
 
 ## ⚠️ Important Notes
