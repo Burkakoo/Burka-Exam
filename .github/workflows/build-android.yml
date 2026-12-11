@@ -71,33 +71,34 @@ jobs:
             exit 1
           fi
           echo "Found APK: $APK_PATH"
-          cp "$APK_PATH" release-artifacts/burka-exam-v1.0.0-build37.apk
+          cp "$APK_PATH" release-artifacts/burka-exam-v1.0.0-build38.apk
           ls -lh release-artifacts/
 
       - name: Upload APK as Workflow Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: burka-exam-v1.0.0-build37
-          path: release-artifacts/burka-exam-v1.0.0-build37.apk
+          name: burka-exam-v1.0.0-build38
+          path: release-artifacts/burka-exam-v1.0.0-build38.apk
           retention-days: 30
 
       - name: Publish or Update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: release-artifacts/burka-exam-v1.0.0-build37.apk
-          name: Burka Exam Mobile v1.0.0 (Build 37)
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0-build.37' }}
+          files: release-artifacts/burka-exam-v1.0.0-build38.apk
+          name: Burka Exam Mobile v1.0.0 (Build 38)
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0-build.38' }}
           body: |
-            ## 📱 Burka Exam Mobile - Android APK (Build 37)
+            ## 📱 Burka Exam Mobile - Android APK (Build 38)
 
             ### 🚀 Highlights & Fixes:
+            - **Required app updates:** ConfigCat can require users on older Android builds to install the latest APK.
             - **Wrong Email Correction Flow:** Students who mistype their email during Sign Up can tap **Wrong email? Fix email address** directly on the Verify Email screen to send their verification code to the corrected email.
             - **Re-Registration Safe:** Re-registering with the same phone number after a mistyped unverified signup is no longer blocked.
             - **Offline PDF Study Notes Reader:** Staff-uploaded PDF guides (including all diagrams, formulas, tables, and pictures) work offline in-app.
             - **minSdkVersion stays at 26** — app supports all devices from **Android 8.0 Oreo** and above.
 
             ### 📥 How to Install:
-            1. Download `burka-exam-v1.0.0-build37.apk` below.
+            1. Download `burka-exam-v1.0.0-build38.apk` below.
             2. If you have an older crashing build installed on your phone, **uninstall it first** via Android Settings to clear the system crash quarantine.
             3. Open the downloaded APK and tap **Install**.
           draft: false

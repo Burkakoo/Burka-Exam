@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   BackHandler,
+  Linking,
   Modal,
   Platform,
   ScrollView,
@@ -15,6 +16,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
+import * as Application from "expo-application";
 
 // Prevent release crashes from unhandled errors / promise rejections on Android
 if (typeof global !== "undefined" && global.ErrorUtils) {
@@ -50,6 +52,7 @@ import {
 import { getQueue, queueMutation, syncQueuedMutations } from "./src/services/offlineQueue.js";
 import { purgeLegacyCacheKeys } from "./src/services/offlineSync.js";
 import { subscribeToRemoteSettings } from "./src/services/remoteConfig.js";
+import { isAppUpdateRequired } from "./src/utils/appUpdate.js";
 import { isUserPremium } from "./src/utils/auth.js";
 import { COLORS, RADIUS, SPACING } from "./src/utils/theme.js";
 
@@ -1219,10 +1222,17 @@ async function verifyStorageHealth() {
 function AppContent() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [updateLinkError, setUpdateLinkError] = useState("");
   const [remoteSettings, setRemoteSettings] = useState({
     maintenanceMode: false,
-    maintenanceMessage: "We are carrying out maintenance. Please try again later."
+    maintenanceMessage: "We are carrying out maintenance. Please try again later.",
+    minimumAppVersionCode: 0,
+    requiredUpdateMessage: "Please update Burka Exam to continue.",
+    updateUrl: "https://github.com/Burkakoo/Burka-Exam/releases/latest"
   });
+  const updateRequired =
+    Platform.OS === "android" &&
+    isAppUpdateRequired(Application.nativeBuildVersion, remoteSettings.minimumAppVersionCode);
 
   useEffect(() => subscribeToRemoteSettings(setRemoteSettings), []);
 
@@ -1243,6 +1253,38 @@ function AppContent() {
         .finally(() => setLoading(false));
     });
   }, []);
+
+  if (updateRequired) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.loadingContainer}>
+          <View style={styles.loadingLogo}>
+            <Text style={styles.loadingLogoText}>!</Text>
+          </View>
+          <Text style={styles.maintenanceTitle}>Update required</Text>
+          <Text style={styles.maintenanceMessage}>{remoteSettings.requiredUpdateMessage}</Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => {
+              setUpdateLinkError("");
+              Linking.openURL(remoteSettings.updateUrl).catch((error) => {
+                console.warn("[AppUpdate] Could not open update link:", error?.message || error);
+                setUpdateLinkError("Could not open the download page. Please try again.");
+              });
+            }}
+            style={styles.updateButton}
+          >
+            <Text style={styles.updateButtonText}>Download update</Text>
+          </TouchableOpacity>
+          {updateLinkError ? (
+            <Text accessibilityRole="alert" style={styles.updateLinkError}>
+              {updateLinkError}
+            </Text>
+          ) : null}
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (remoteSettings.maintenanceMode) {
     return (
@@ -1385,6 +1427,25 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
     color: COLORS.textMuted,
+    textAlign: "center",
+    marginTop: SPACING.sm,
+    marginHorizontal: SPACING.xl
+  },
+  updateButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: RADIUS.md,
+    paddingHorizontal: SPACING.xl,
+    paddingVertical: SPACING.md,
+    marginTop: SPACING.lg
+  },
+  updateButtonText: {
+    color: COLORS.onPrimary,
+    fontSize: 15,
+    fontWeight: "800"
+  },
+  updateLinkError: {
+    color: COLORS.danger,
+    fontSize: 13,
     textAlign: "center",
     marginTop: SPACING.sm,
     marginHorizontal: SPACING.xl
