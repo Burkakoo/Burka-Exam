@@ -18,6 +18,8 @@ jobs:
   build:
     name: Build Android APK
     runs-on: ubuntu-24.04
+    env:
+      EXPO_PUBLIC_CONFIGCAT_SDK_KEY: ${{ secrets.EXPO_PUBLIC_CONFIGCAT_SDK_KEY }}
 
     steps:
       - name: Checkout repository
@@ -69,24 +71,24 @@ jobs:
             exit 1
           fi
           echo "Found APK: $APK_PATH"
-          cp "$APK_PATH" release-artifacts/burka-exam-v1.0.0-build36.apk
+          cp "$APK_PATH" release-artifacts/burka-exam-v1.0.0-build37.apk
           ls -lh release-artifacts/
 
       - name: Upload APK as Workflow Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: burka-exam-v1.0.0-build36
-          path: release-artifacts/burka-exam-v1.0.0-build36.apk
+          name: burka-exam-v1.0.0-build37
+          path: release-artifacts/burka-exam-v1.0.0-build37.apk
           retention-days: 30
 
       - name: Publish or Update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: release-artifacts/burka-exam-v1.0.0-build36.apk
-          name: Burka Exam Mobile v1.0.0 (Build 36)
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0-build.36' }}
+          files: release-artifacts/burka-exam-v1.0.0-build37.apk
+          name: Burka Exam Mobile v1.0.0 (Build 37)
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0-build.37' }}
           body: |
-            ## 📱 Burka Exam Mobile - Android APK (Build 36)
+            ## 📱 Burka Exam Mobile - Android APK (Build 37)
 
             ### 🚀 Highlights & Fixes:
             - **Wrong Email Correction Flow:** Students who mistype their email during Sign Up can tap **Wrong email? Fix email address** directly on the Verify Email screen to send their verification code to the corrected email.
@@ -95,7 +97,7 @@ jobs:
             - **minSdkVersion stays at 26** — app supports all devices from **Android 8.0 Oreo** and above.
 
             ### 📥 How to Install:
-            1. Download `burka-exam-v1.0.0-build36.apk` below.
+            1. Download `burka-exam-v1.0.0-build37.apk` below.
             2. If you have an older crashing build installed on your phone, **uninstall it first** via Android Settings to clear the system crash quarantine.
             3. Open the downloaded APK and tap **Install**.
           draft: false

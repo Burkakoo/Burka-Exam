@@ -49,6 +49,7 @@ import {
 } from "./src/services/api.js";
 import { getQueue, queueMutation, syncQueuedMutations } from "./src/services/offlineQueue.js";
 import { purgeLegacyCacheKeys } from "./src/services/offlineSync.js";
+import { subscribeToRemoteSettings } from "./src/services/remoteConfig.js";
 import { isUserPremium } from "./src/utils/auth.js";
 import { COLORS, RADIUS, SPACING } from "./src/utils/theme.js";
 
@@ -1218,6 +1219,12 @@ async function verifyStorageHealth() {
 function AppContent() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [remoteSettings, setRemoteSettings] = useState({
+    maintenanceMode: false,
+    maintenanceMessage: "We are carrying out maintenance. Please try again later."
+  });
+
+  useEffect(() => subscribeToRemoteSettings(setRemoteSettings), []);
 
   useEffect(() => {
     verifyStorageHealth().finally(() => {
@@ -1236,6 +1243,20 @@ function AppContent() {
         .finally(() => setLoading(false));
     });
   }, []);
+
+  if (remoteSettings.maintenanceMode) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.loadingContainer}>
+          <View style={styles.loadingLogo}>
+            <Text style={styles.loadingLogoText}>!</Text>
+          </View>
+          <Text style={styles.maintenanceTitle}>Burka Exam is under maintenance</Text>
+          <Text style={styles.maintenanceMessage}>{remoteSettings.maintenanceMessage}</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   function handleLogout() {
     safeRemoveItems(["ethioprep_token", "ethioprep_user", "ethioprep_refresh_token"])
@@ -1352,6 +1373,21 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     letterSpacing: -0.6,
     color: COLORS.text
+  },
+  maintenanceTitle: {
+    fontSize: 20,
+    fontWeight: "800",
+    color: COLORS.text,
+    textAlign: "center",
+    marginHorizontal: SPACING.xl
+  },
+  maintenanceMessage: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: COLORS.textMuted,
+    textAlign: "center",
+    marginTop: SPACING.sm,
+    marginHorizontal: SPACING.xl
   },
   modalBackdrop: {
     flex: 1,
