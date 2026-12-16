@@ -60,7 +60,16 @@ jobs:
 
       - name: Build Android Release APK
         working-directory: Mobile/android
-        run: ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx4096m -XX:MaxMetaspaceSize=1024m"
+        run: |
+          BUILD_LOG="$RUNNER_TEMP/gradle-build.log"
+          if ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx4096m -XX:MaxMetaspaceSize=1024m" 2>&1 | tee "$BUILD_LOG"; then
+            exit 0
+          fi
+          if ! grep -q "org.gradle.toolchains.foojay-resolver-convention" "$BUILD_LOG"; then
+            exit 1
+          fi
+          echo "::warning::Foojay resolver plugin lookup failed; retrying with refreshed Gradle dependencies."
+          ./gradlew assembleRelease --no-daemon --refresh-dependencies -Dorg.gradle.jvmargs="-Xmx4096m -XX:MaxMetaspaceSize=1024m"
 
       - name: Locate and Stage APK
         run: |
