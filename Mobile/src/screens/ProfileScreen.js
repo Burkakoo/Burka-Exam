@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Linking, Modal, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Modal, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Constants from "expo-constants";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Button } from "../components/Button.js";
@@ -11,9 +12,8 @@ import { downloadOfflineBundle, getOfflineSyncStatus } from "../services/offline
 import { COLORS, RADIUS, SPACING } from "../utils/theme.js";
 import { CONTACT_PHONE, CONTACT_TELEGRAM_URL, OFFICIAL_TELEGRAM_URL } from "../config/constants.js";
 
-const DEFAULT_TELEGRAM_LINK = OFFICIAL_TELEGRAM_URL;
-
 export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onUpdateUser, onLogout }) {
+  const insets = useSafeAreaInsets();
   const [isEditing, setIsEditing] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -192,12 +192,25 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
     }
   }
 
-  const telegramUrl = user?.profile?.telegramLink || DEFAULT_TELEGRAM_LINK;
+  async function openOfficialTelegram() {
+    try {
+      await Linking.openURL(OFFICIAL_TELEGRAM_URL);
+    } catch {
+      Alert.alert(
+        "Unable to open Telegram",
+        "Please check that Telegram is available on your device, then try again."
+      );
+    }
+  }
+
   const currentPhone = phoneNumber || user?.phoneNumber || "Not set";
 
   return (
     <>
-      <ScrollView style={styles.container}>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+        style={styles.container}
+      >
       <View style={styles.card}>
         <Text style={styles.title}>My Profile</Text>
 
@@ -226,12 +239,6 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
               placeholder="0911000000"
               value={phoneNumber}
             />
-
-            <View style={styles.field}>
-              <Text style={styles.fieldLabel}>Telegram Channel</Text>
-              <Text style={[styles.fieldValue, { color: COLORS.primary }]}>{telegramUrl}</Text>
-              <Text style={styles.fieldNote}>Burka Exam Grade 12 Entrance Practice Channel</Text>
-            </View>
 
             <View style={styles.field}>
               <Text style={styles.fieldLabel}>Q&A (Questions & Answers)</Text>
@@ -285,7 +292,7 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
             {/* Official Telegram Channel Banner Card */}
             <TouchableOpacity
               activeOpacity={0.82}
-              onPress={() => openExternalLink(telegramUrl)}
+              onPress={openOfficialTelegram}
               style={styles.telegramCard}
             >
               <View style={styles.telegramIconCol}>
@@ -300,7 +307,7 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
                   Ethiopian Grades 9–12 Exam Preparation Channel
                 </Text>
                 <Text style={styles.telegramLinkText}>
-                  👉 Tap to Join: t.me/Burka_Exam
+                  👉 Tap to Join: {OFFICIAL_TELEGRAM_URL.replace(/^https:\/\//, "")}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -590,17 +597,20 @@ const styles = StyleSheet.create({
     justifyContent: "center"
   },
   telegramTextCol: {
-    flex: 1
+    flex: 1,
+    minWidth: 0
   },
   telegramTitleRow: {
     flexDirection: "row",
     alignItems: "center",
+    flexWrap: "wrap",
     gap: 6
   },
   telegramTitle: {
     fontSize: 15,
     fontWeight: "900",
-    color: "#0369A1"
+    color: "#0369A1",
+    flexShrink: 1
   },
   telegramPill: {
     backgroundColor: "#0284C7",

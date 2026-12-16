@@ -176,7 +176,7 @@ Mobile/android/app/build/outputs/apk/release/app-release.apk
    ### 🔗 Links
    - Backend API: https://burka-exam-backend.onrender.com
    - Web Portal: https://burkakoo.github.io/Burka-Exam
-   - Telegram: https://t.me/Ethio_student_preparetion
+   - Telegram: https://t.me/Burka_Exam
 
    ### 📝 Changelog
    - Initial release
