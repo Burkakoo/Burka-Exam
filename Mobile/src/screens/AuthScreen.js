@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useRef, useState } from "react";
+import { Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../components/Button.js";
 import { Input } from "../components/Input.js";
 import { Notice } from "../components/Notice.js";
@@ -8,6 +9,7 @@ import { Icon } from "../components/Icon.js";
 import { COLORS, RADIUS, SPACING } from "../utils/theme.js";
 import { VerifyEmailScreen } from "./VerifyEmailScreen.js";
 import { ForgotPasswordScreen } from "./ForgotPasswordScreen.js";
+import { isValidGmail, normalizeEmail } from "../utils/validation.js";
 
 export function AuthScreen({ onLoginSuccess }) {
   const [screen, setScreen] = useState("auth"); // 'auth' | 'verify' | 'forgot'
@@ -20,11 +22,20 @@ export function AuthScreen({ onLoginSuccess }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [pendingVerificationEmail, setPendingVerificationEmail] = useState("");
+  const nameRef = useRef(null);
+  const phoneRef = useRef(null);
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
 
   async function handleSubmit() {
     setError("");
-    if (!email || !password) {
+    const normalizedEmail = normalizeEmail(email);
+    if (!normalizedEmail || !password) {
       setError("Please provide both email and password.");
+      return;
+    }
+    if (!isValidGmail(normalizedEmail)) {
+      setError("Please use a valid @gmail.com email address.");
       return;
     }
 
@@ -36,22 +47,22 @@ export function AuthScreen({ onLoginSuccess }) {
     setLoading(true);
     try {
       if (isRegister) {
-        const result = await register({ email, password, displayName, phoneNumber, stream });
+        const result = await register({ email: normalizedEmail, password, displayName, phoneNumber, stream });
         // Registration now requires email verification
         if (result.requiresVerification) {
-          setPendingVerificationEmail(email.trim().toLowerCase());
+          setPendingVerificationEmail(normalizedEmail);
           setScreen("verify");
         } else {
           onLoginSuccess(result.user);
         }
       } else {
-        const result = await login(email, password);
+        const result = await login(normalizedEmail, password);
         onLoginSuccess(result.user);
       }
     } catch (err) {
       // Check if login returned requiresVerification
       if (err.message && err.message.includes("verify your email")) {
-        setPendingVerificationEmail(email.trim().toLowerCase());
+        setPendingVerificationEmail(normalizedEmail);
         setScreen("verify");
         return;
       }
@@ -99,7 +110,17 @@ export function AuthScreen({ onLoginSuccess }) {
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 8 : 0}
+        style={styles.keyboardView}
+      >
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingBottom: 24 }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
       <View style={styles.card}>
         <View style={{ alignItems: "center", marginBottom: SPACING.sm }}>
           <Image
@@ -118,9 +139,12 @@ export function AuthScreen({ onLoginSuccess }) {
         {isRegister && (
           <>
             <Input
+              ref={nameRef}
               label="Full Name"
               onChangeText={setDisplayName}
               placeholder="e.g. Abebe Bikila"
+              returnKeyType="next"
+              onSubmitEditing={() => phoneRef.current?.focus()}
               value={displayName}
             />
 
@@ -162,27 +186,36 @@ export function AuthScreen({ onLoginSuccess }) {
             </View>
 
             <Input
+              ref={phoneRef}
               keyboardType="phone-pad"
               label="Phone Number (Optional)"
               onChangeText={setPhoneNumber}
               placeholder="0911000000"
+              returnKeyType="next"
+              onSubmitEditing={() => emailRef.current?.focus()}
               value={phoneNumber}
             />
           </>
         )}
 
         <Input
+          ref={emailRef}
           keyboardType="email-address"
           label="Email Address"
           onChangeText={setEmail}
-          placeholder="student@example.com"
+          placeholder="student@gmail.com"
+          returnKeyType="next"
+          onSubmitEditing={() => passwordRef.current?.focus()}
           value={email}
         />
 
         <Input
+          ref={passwordRef}
           label="Password"
           onChangeText={setPassword}
           placeholder="Min 8 characters"
+          returnKeyType="done"
+          onSubmitEditing={handleSubmit}
           secureTextEntry
           value={password}
         />
@@ -220,21 +253,25 @@ export function AuthScreen({ onLoginSuccess }) {
           </Text>
         </TouchableOpacity>
       </View>
-    </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    padding: SPACING.lg,
     backgroundColor: COLORS.primary
+  },
+  keyboardView: {
+    flex: 1
   },
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
     padding: SPACING.xl,
+    margin: SPACING.lg,
     elevation: 4
   },
   brand: {

@@ -1,11 +1,14 @@
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const GMAIL_REGEX = /^[a-z0-9._%+-]+@gmail\.com$/;
+export function normalizeAuthEmail(email) {
+  return String(email || "").trim().toLowerCase();
+}
 
 export function validateRegister(body) {
   const errors = [];
   const { email, password, displayName } = body || {};
 
-  if (!email || !EMAIL_REGEX.test(String(email).trim())) {
-    errors.push("A valid email address is required.");
+  if (!GMAIL_REGEX.test(normalizeAuthEmail(email))) {
+    errors.push("Only @gmail.com email addresses are allowed.");
   }
 
   if (!password || String(password).length < 8) {
@@ -26,8 +29,8 @@ export function validateLogin(body) {
   const errors = [];
   const { email, password } = body || {};
 
-  if (!email || !EMAIL_REGEX.test(String(email).trim())) {
-    errors.push("A valid email address is required.");
+  if (!GMAIL_REGEX.test(normalizeAuthEmail(email))) {
+    errors.push("Only @gmail.com email addresses are allowed.");
   }
 
   if (!password) {

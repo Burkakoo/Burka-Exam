@@ -3,6 +3,7 @@ import { request } from "./api.js";
 import { syncBundleNotePdfs } from "./pdfCache.js";
 
 const OFFLINE_STATUS_KEY = "@ethioprep_offline_sync_status";
+const OFFLINE_MATERIALS_KEY = "@ethioprep_offline_materials";
 
 export async function getOfflineSyncStatus() {
   try {
@@ -48,7 +49,10 @@ export async function downloadOfflineBundle(userStream = "natural", onProgress, 
       : "natural";
 
     // Request stream-scoped bundle (student's registered stream + common subjects)
-    const bundle = await request(`/exams/offline-bundle?stream=${normalizedStream}`);
+    const bundle = await request(
+      `/exams/offline-bundle?stream=${normalizedStream}`,
+      { timeoutMs: 330000 }
+    );
 
     if (!bundle || !Array.isArray(bundle.exams) || !Array.isArray(bundle.questions)) {
       throw new Error("Invalid offline bundle received from server.");
@@ -171,6 +175,34 @@ export async function downloadOfflineBundle(userStream = "natural", onProgress, 
       stream: "all"
     };
     await AsyncStorage.setItem(OFFLINE_STATUS_KEY, JSON.stringify(statusObj));
+
+    const materialMetadata = [
+      ...(bundle.subjects || []).map((item) => ({
+        materialId: String(item._id || item.id || ""),
+        materialType: "subject",
+        downloadStatus: "downloaded",
+        serverVersion: String(item.updatedAt || item.version || ""),
+        localFilePath: "@ethioprep_cached_subjects",
+        lastSuccessfulDownloadAt: new Date().toISOString()
+      })),
+      ...(bundle.exams || []).map((item) => ({
+        materialId: String(item._id || item.id || ""),
+        materialType: "exam",
+        downloadStatus: "downloaded",
+        serverVersion: String(item.updatedAt || item.version || ""),
+        localFilePath: `@ethioprep_exam_cache_${item._id}`,
+        lastSuccessfulDownloadAt: new Date().toISOString()
+      })),
+      ...(bundle.notes || []).map((item) => ({
+        materialId: String(item._id || item.id || ""),
+        materialType: "note",
+        downloadStatus: "downloaded",
+        serverVersion: String(item.updatedAt || item.version || ""),
+        localFilePath: "@ethioprep_cached_notes",
+        lastSuccessfulDownloadAt: new Date().toISOString()
+      }))
+    ].filter((item) => item.materialId);
+    await AsyncStorage.setItem(OFFLINE_MATERIALS_KEY, JSON.stringify(materialMetadata));
 
     return {
       success: true,

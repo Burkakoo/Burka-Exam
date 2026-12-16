@@ -12,7 +12,7 @@ const profileSchema = new mongoose.Schema(
       enum: ["en", "am", "om", "ti"],
       default: "en"
     },
-    telegramLink: { type: String, trim: true, maxlength: 255, default: "https://t.me/Ethio_student_preparetion" },
+    telegramLink: { type: String, trim: true, maxlength: 255, default: "https://t.me/Burka_Exam" },
     qa: { type: String, trim: true, maxlength: 500 }
   },
   { _id: false }
@@ -26,6 +26,10 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
+      match: [
+        /^[a-z0-9._%+-]+@gmail\.com$/,
+        'Only @gmail.com emails are allowed'
+      ],
       maxlength: 254
     },
     phoneNumber: { type: String, unique: true, sparse: true, trim: true },

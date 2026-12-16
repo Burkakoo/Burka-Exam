@@ -70,7 +70,7 @@ async function start() {
       },
       {
         $set: {
-          "profile.telegramLink": "https://t.me/Ethio_student_preparetion"
+          "profile.telegramLink": "https://t.me/Burka_Exam"
         }
       }
     );

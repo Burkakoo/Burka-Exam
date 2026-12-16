@@ -11,7 +11,7 @@ async function updateStudentTelegram() {
     
     if (student) {
       student.profile = student.profile || {};
-      student.profile.telegramLink = "https://t.me/Ethio_student_preparetion";
+      student.profile.telegramLink = "https://t.me/Burka_Exam";
       await student.save();
       
       console.log("✅ Student account updated successfully!");

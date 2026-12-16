@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { forwardRef, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { COLORS, RADIUS, SPACING, TOUCH_TARGET } from "../utils/theme.js";
 
-export function Input({
+export const Input = forwardRef(function Input({
   label,
   value,
   onChangeText,
@@ -13,14 +13,16 @@ export function Input({
   numberOfLines = 1,
   error,
   style,
-  inputStyle
-}) {
+  inputStyle,
+  ...textInputProps
+}, ref) {
   const [focused, setFocused] = useState(false);
 
   return (
     <View style={[styles.container, style]}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
       <TextInput
+        ref={ref}
         accessibilityLabel={label}
         autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"}
         keyboardType={keyboardType}
@@ -41,11 +43,12 @@ export function Input({
           inputStyle
         ]}
         value={value}
+        {...textInputProps}
       />
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   container: {

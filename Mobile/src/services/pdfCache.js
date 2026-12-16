@@ -1,4 +1,5 @@
 import { Directory, File, Paths } from "expo-file-system";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getApiBaseUrl, getValidAccessToken } from "./api.js";
 
 function sanitizeSegment(val) {
@@ -9,6 +10,25 @@ function sanitizeSegment(val) {
 
 export function getPdfCacheDir() {
   return new Directory(Paths.document, "study_pdfs");
+}
+
+const PDF_METADATA_KEY = "@ethioprep_pdf_cache_metadata";
+
+async function readPdfMetadata() {
+  try {
+    const raw = await AsyncStorage.getItem(PDF_METADATA_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+async function savePdfMetadata(metadata) {
+  await AsyncStorage.setItem(PDF_METADATA_KEY, JSON.stringify(metadata));
+}
+
+function noteVersion(note) {
+  return String(note?.updatedAt || note?.version || note?.pdfUpdatedAt || "");
 }
 
 export function getCachedPdfFile(note) {
@@ -33,14 +53,19 @@ export async function ensureNotePdfCached(note, { onProgress } = {}) {
     throw new Error("This study note does not have a downloadable PDF attachment.");
   }
 
-  if (destFile.exists && destFile.size > 0) {
+  const metadata = await readPdfMetadata();
+  const noteId = sanitizeSegment(note?._id || note?.id);
+  const localVersion = metadata[noteId]?.serverVersion || "";
+  const serverVersion = noteVersion(note);
+  const isCurrent = !serverVersion || localVersion === serverVersion;
+
+  if (destFile.exists && destFile.size > 0 && isCurrent) {
     return destFile;
   }
 
   const cacheDir = getPdfCacheDir();
   cacheDir.create({ idempotent: true, intermediates: true });
 
-  const noteId = sanitizeSegment(note?._id || note?.id);
   const url = `${getApiBaseUrl()}/notes/${noteId}/pdf`;
 
   let token = await getValidAccessToken(false);
@@ -57,7 +82,12 @@ export async function ensureNotePdfCached(note, { onProgress } = {}) {
   };
 
   try {
-    await runDownload(token);
+    await Promise.race([
+      runDownload(token),
+      new Promise((_, reject) => {
+        setTimeout(() => reject(Object.assign(new Error("Download timed out"), { isTimeout: true })), 330000);
+      })
+    ]);
   } catch (err) {
     const msg = String(err?.message || "");
     if (msg.includes("401")) {
@@ -88,6 +118,16 @@ export async function ensureNotePdfCached(note, { onProgress } = {}) {
     throw new Error("Downloaded PDF file was empty. Please try again.");
   }
 
+  metadata[noteId] = {
+    materialId: noteId,
+    materialType: "pdf",
+    downloadStatus: "downloaded",
+    serverVersion,
+    localFilePath: destFile.uri,
+    lastSuccessfulDownloadAt: new Date().toISOString()
+  };
+  await savePdfMetadata(metadata);
+
   return destFile;
 }
 
@@ -110,10 +150,28 @@ export async function syncBundleNotePdfs(notes = [], { isPremium = false, onProg
   for (let i = 0; i < eligible.length; i++) {
     const note = eligible[i];
     if (onProgress) {
-      onProgress(`Downloading study PDFs (${i + 1}/${eligible.length})...`);
+      onProgress({
+        message: `Downloading study PDFs (${i + 1}/${eligible.length})...`,
+        percent: 0,
+        downloaded: i,
+        total: eligible.length
+      });
     }
     try {
-      await ensureNotePdfCached(note);
+      await ensureNotePdfCached(note, {
+        onProgress: (progress) => {
+          if (!onProgress) return;
+          const written = Number(progress?.totalBytesWritten || 0);
+          const total = Number(progress?.totalBytesExpectedToWrite || 0);
+          const filePercent = total > 0 ? Math.round((written / total) * 100) : 0;
+          onProgress({
+            message: `Downloading study PDFs (${i + 1}/${eligible.length})...`,
+            percent: filePercent,
+            downloaded: i,
+            total: eligible.length
+          });
+        }
+      });
       downloaded += 1;
     } catch (err) {
       console.warn(`[PdfCache] Skipped PDF for note ${note._id}:`, err?.message);

@@ -201,9 +201,22 @@ export async function request(path, options = {}, isRetry = false) {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let response;
+  const { timeoutMs, ...fetchOptions } = options;
+  const controller = typeof AbortController !== "undefined" && timeoutMs ? new AbortController() : null;
+  let timeoutId = null;
   try {
-    response = await fetch(`${API_URL}${path}`, { ...options, headers });
+    if (controller) {
+      timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    }
+    response = await fetch(`${API_URL}${path}`, { ...fetchOptions, headers, signal: controller?.signal });
   } catch (networkError) {
+    if (timeoutId) clearTimeout(timeoutId);
+    if (networkError?.name === "AbortError") {
+      const err = new Error("The download took too long. Please retry when your connection is stable.");
+      err.isNetworkError = true;
+      err.isTimeout = true;
+      throw err;
+    }
     const safeMsg = getFriendlyErrorMessage(
       networkError,
       "Unable to connect to the server. Please check your internet connection."
@@ -211,6 +224,8 @@ export async function request(path, options = {}, isRetry = false) {
     const err = new Error(safeMsg);
     err.isNetworkError = true;
     throw err;
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 
   if (response.status === 401 && !isRetry && !path.startsWith("/auth/login") && !path.startsWith("/auth/refresh-token")) {
