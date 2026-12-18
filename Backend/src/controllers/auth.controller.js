@@ -4,19 +4,19 @@ import { RefreshToken } from "../models/RefreshToken.js";
 import { AppError, ValidationError, ConflictError, NotFoundError, AuthenticationError, asyncHandler } from "../middleware/errorHandler.middleware.js";
 import { generateOTP, sendVerificationEmail, sendPasswordResetEmail } from "../services/email.service.js";
 import { logger } from "../config/logger.js";
+import { GMAIL_REGEX, normalizeAuthEmail } from "../validators/auth.validator.js";
 
 const OTP_EXPIRY_MINUTES = 15;
 
 export const registerUser = asyncHandler(async (request, response) => {
   const { email, password, displayName, phoneNumber, stream = "natural" } = request.body;
-
-  if (!email || !password || !displayName) {
-    throw new ValidationError("Email, password, and displayName are required.");
+  const normalizedEmail = normalizeAuthEmail(email);
+  if (!GMAIL_REGEX.test(normalizedEmail)) {
+    throw new ValidationError("Only @gmail.com email addresses are allowed.");
   }
 
-  const normalizedEmail = String(email).trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-    throw new ValidationError("Please enter a valid email address.");
+  if (!password || !displayName) {
+    throw new ValidationError("Password and displayName are required.");
   }
 
   if (String(password).length < 8) {
@@ -121,7 +121,7 @@ export const registerUser = asyncHandler(async (request, response) => {
       status: user.status,
       emailVerified: user.emailVerified,
       profile: {
-        telegramLink: user.profile?.telegramLink || "https://t.me/Ethio_student_preparetion"
+        telegramLink: user.profile?.telegramLink || "https://t.me/Burka_Exam"
       }
     }
   });
@@ -198,7 +198,7 @@ export const verifyEmail = asyncHandler(async (request, response) => {
       emailVerified: user.emailVerified,
       profile: {
         ...(user.profile?.toObject ? user.profile.toObject() : (user.profile || {})),
-        telegramLink: user.profile?.telegramLink || "https://t.me/Ethio_student_preparetion"
+        telegramLink: user.profile?.telegramLink || "https://t.me/Burka_Exam"
       }
     }
   });
@@ -256,9 +256,8 @@ export const updatePendingEmail = asyncHandler(async (request, response) => {
 
   const normalizedCurrent = String(currentEmail).trim().toLowerCase();
   const normalizedNew = String(newEmail).trim().toLowerCase();
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedNew)) {
-    throw new ValidationError("Please enter a valid new email address.");
+  if (!GMAIL_REGEX.test(normalizedNew)) {
+    throw new ValidationError("Only @gmail.com email addresses are allowed.");
   }
 
   if (normalizedCurrent === normalizedNew) {
@@ -422,12 +421,14 @@ export const resetPassword = asyncHandler(async (request, response) => {
 
 export const loginUser = asyncHandler(async (request, response) => {
   const { email, password } = request.body;
-
-  if (!email || !password) {
-    throw new ValidationError("Email and password are required.");
+  const normalizedEmail = normalizeAuthEmail(email);
+  if (!GMAIL_REGEX.test(normalizedEmail)) {
+    throw new ValidationError("Only @gmail.com email addresses are allowed.");
   }
-
-  const user = await User.findOne({ email: String(email).trim().toLowerCase() }).select("+passwordHash");
+  if (!password) {
+    throw new ValidationError("Password is required.");
+  }
+  const user = await User.findOne({ email: normalizedEmail }).select("+passwordHash");
 
   if (!user) {
     throw new AuthenticationError("Invalid email or password.");
@@ -489,7 +490,7 @@ export const loginUser = asyncHandler(async (request, response) => {
       emailVerified: user.emailVerified,
       profile: {
         ...(user.profile?.toObject ? user.profile.toObject() : (user.profile || {})),
-        telegramLink: user.profile?.telegramLink || "https://t.me/Ethio_student_preparetion"
+        telegramLink: user.profile?.telegramLink || "https://t.me/Burka_Exam"
       }
     }
   });
@@ -533,9 +534,9 @@ export const getProfile = asyncHandler(async (request, response) => {
     user.profile = {};
   }
   if (!user.profile.telegramLink || user.profile.telegramLink === "Not set") {
-    user.profile.telegramLink = "https://t.me/Ethio_student_preparetion";
+    user.profile.telegramLink = "https://t.me/Burka_Exam";
     await User.findByIdAndUpdate(user._id, {
-      $set: { "profile.telegramLink": "https://t.me/Ethio_student_preparetion" }
+      $set: { "profile.telegramLink": "https://t.me/Burka_Exam" }
     });
   }
   return response.json({ user });
@@ -548,9 +549,9 @@ export const updateProfile = asyncHandler(async (request, response) => {
   if (displayName) updates.displayName = displayName;
   if (phoneNumber !== undefined) updates.phoneNumber = phoneNumber;
   if (email) {
-    const normalizedEmail = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      throw new ValidationError("Please enter a valid email address.");
+    const normalizedEmail = normalizeAuthEmail(email);
+    if (!GMAIL_REGEX.test(normalizedEmail)) {
+      throw new ValidationError("Only @gmail.com email addresses are allowed.");
     }
     const conflict = await User.findOne({
       email: normalizedEmail,

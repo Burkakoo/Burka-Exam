@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Linking, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Modal, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Constants from "expo-constants";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Button } from "../components/Button.js";
 import { Icon } from "../components/Icon.js";
@@ -8,10 +10,10 @@ import { Notice } from "../components/Notice.js";
 import { getProfile, updatePassword, updateProfile } from "../services/api.js";
 import { downloadOfflineBundle, getOfflineSyncStatus } from "../services/offlineSync.js";
 import { COLORS, RADIUS, SPACING } from "../utils/theme.js";
-
-const DEFAULT_TELEGRAM_LINK = "https://t.me/Ethio_student_preparetion";
+import { CONTACT_PHONE, CONTACT_TELEGRAM_URL, OFFICIAL_TELEGRAM_URL } from "../config/constants.js";
 
 export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onUpdateUser, onLogout }) {
+  const insets = useSafeAreaInsets();
   const [isEditing, setIsEditing] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -33,6 +35,10 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
   const [offlineStatus, setOfflineStatus] = useState(null);
   const [downloadingOffline, setDownloadingOffline] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState("");
+  const [downloadPercent, setDownloadPercent] = useState(0);
+  const [contactExpanded, setContactExpanded] = useState(false);
+  const [aboutVisible, setAboutVisible] = useState(false);
+  const [linkError, setLinkError] = useState("");
 
   // Fetch latest user profile and offline status on mount
   useEffect(() => {
@@ -140,14 +146,23 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
   }
 
   async function handleDownloadOffline() {
+    if (downloadingOffline) return;
     setError("");
     setSuccess("");
     setDownloadingOffline(true);
     setDownloadProgress("Connecting to server...");
+    setDownloadPercent(0);
     try {
       const res = await downloadOfflineBundle(
         user?.stream,
-        (msg) => setDownloadProgress(msg),
+        (progress) => {
+          if (typeof progress === "string") {
+            setDownloadProgress(progress);
+          } else {
+            setDownloadProgress(progress?.message || "Downloading study materials...");
+            setDownloadPercent(Number(progress?.percent || 0));
+          }
+        },
         { isPremium: Boolean(user?.isPremium) }
       );
       const pdfNote = res.pdfCount > 0 ? ` and ${res.pdfCount} study PDF(s)` : "";
@@ -159,14 +174,43 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
     } finally {
       setDownloadingOffline(false);
       setDownloadProgress("");
+      setDownloadPercent(0);
     }
   }
 
-  const telegramUrl = user?.profile?.telegramLink || DEFAULT_TELEGRAM_LINK;
+  async function openExternalLink(url) {
+    setLinkError("");
+    try {
+      const supported = await Linking.canOpenURL(url);
+      if (!supported) {
+        setLinkError("This link is not supported on your device.");
+        return;
+      }
+      await Linking.openURL(url);
+    } catch {
+      setLinkError("Unable to open this link. Please try again.");
+    }
+  }
+
+  async function openOfficialTelegram() {
+    try {
+      await Linking.openURL(OFFICIAL_TELEGRAM_URL);
+    } catch {
+      Alert.alert(
+        "Unable to open Telegram",
+        "Please check that Telegram is available on your device, then try again."
+      );
+    }
+  }
+
   const currentPhone = phoneNumber || user?.phoneNumber || "Not set";
 
   return (
-    <ScrollView style={styles.container}>
+    <>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+        style={styles.container}
+      >
       <View style={styles.card}>
         <Text style={styles.title}>My Profile</Text>
 
@@ -185,7 +229,7 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
               keyboardType="email-address"
               label="Email"
               onChangeText={setEmail}
-              placeholder="your@email.com"
+              placeholder="student@gmail.com"
               value={email}
             />
             <Input
@@ -195,12 +239,6 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
               placeholder="0911000000"
               value={phoneNumber}
             />
-
-            <View style={styles.field}>
-              <Text style={styles.fieldLabel}>Telegram Channel</Text>
-              <Text style={[styles.fieldValue, { color: COLORS.primary }]}>{telegramUrl}</Text>
-              <Text style={styles.fieldNote}>Burka Exam Grade 12 Entrance Practice Channel</Text>
-            </View>
 
             <View style={styles.field}>
               <Text style={styles.fieldLabel}>Q&A (Questions & Answers)</Text>
@@ -254,7 +292,7 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
             {/* Official Telegram Channel Banner Card */}
             <TouchableOpacity
               activeOpacity={0.82}
-              onPress={() => Linking.openURL(telegramUrl).catch(() => {})}
+              onPress={openOfficialTelegram}
               style={styles.telegramCard}
             >
               <View style={styles.telegramIconCol}>
@@ -262,23 +300,58 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
               </View>
               <View style={styles.telegramTextCol}>
                 <View style={styles.telegramTitleRow}>
-                  <Text style={styles.telegramTitle}>Burka Exam</Text>
+                  <Text style={styles.telegramTitle}>Burka Exam Official</Text>
                   <Text style={styles.telegramPill}>Official</Text>
                 </View>
                 <Text style={styles.telegramSubtitle}>
-                  Ethiopian Grade 12 Entrance Exam Practice Channel
+                  Ethiopian Grades 9–12 Exam Preparation Channel
                 </Text>
                 <Text style={styles.telegramLinkText}>
-                  👉 Tap to Join: t.me/Ethio_student_preparetion
+                  👉 Tap to Join: {OFFICIAL_TELEGRAM_URL.replace(/^https:\/\//, "")}
                 </Text>
               </View>
             </TouchableOpacity>
 
-            <View style={styles.field}>
-              <Text style={styles.fieldLabel}>Telegram Link (Communication)</Text>
-              <Text style={[styles.fieldValue, { color: COLORS.primary }]}>{telegramUrl}</Text>
-              <Text style={styles.fieldNote}>Managed by admin · Tap card above to open channel</Text>
-            </View>
+            <TouchableOpacity
+              activeOpacity={0.75}
+              onPress={() => {
+                setLinkError("");
+                setContactExpanded((value) => !value);
+              }}
+              style={styles.contactRow}
+            >
+              <View style={styles.contactIcon}>
+                <Icon color={COLORS.primary} name="chatbubbles-outline" size={20} />
+              </View>
+              <Text style={styles.contactTitle}>Contact Me</Text>
+              <Icon
+                color={COLORS.textMuted}
+                name={contactExpanded ? "chevron-up" : "chevron-forward"}
+                size={20}
+              />
+            </TouchableOpacity>
+
+            {contactExpanded && (
+              <View style={styles.contactPanel}>
+                <TouchableOpacity
+                  activeOpacity={0.75}
+                  onPress={() => openExternalLink(`tel:${CONTACT_PHONE}`)}
+                  style={styles.contactAction}
+                >
+                  <Icon color={COLORS.primary} name="call-outline" size={18} />
+                  <Text style={styles.contactActionText}>Phone: {CONTACT_PHONE}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  activeOpacity={0.75}
+                  onPress={() => openExternalLink(CONTACT_TELEGRAM_URL)}
+                  style={styles.contactAction}
+                >
+                  <Icon color={COLORS.primary} name="paper-plane-outline" size={18} />
+                  <Text style={styles.contactActionText}>Telegram: @BurkaJaalalaa</Text>
+                </TouchableOpacity>
+                {linkError ? <Text style={styles.linkError}>{linkError}</Text> : null}
+              </View>
+            )}
             <View style={styles.field}>
               <Text style={styles.fieldLabel}>Q&A (Questions & Answers)</Text>
               <Text style={styles.fieldValue}>{user?.profile?.qa || "Available via Telegram channel"}</Text>
@@ -291,6 +364,13 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
 
             <Button onPress={() => setIsEditing(true)} style={styles.editButton}>
               Edit Profile
+            </Button>
+            <Button
+              onPress={() => setAboutVisible(true)}
+              style={styles.aboutButton}
+              variant="outline"
+            >
+              About
             </Button>
           </>
         )}
@@ -324,6 +404,21 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
               <Text style={styles.offlineStatusText}>
                 Ready Offline: {offlineStatus.questionCount} questions across {offlineStatus.examCount} exams cached.
               </Text>
+            </View>
+          ) : null}
+
+          {downloadingOffline ? (
+            <View style={styles.downloadBanner}>
+              <ActivityIndicator color={COLORS.primary} size="small" />
+              <View style={{ flex: 1, marginLeft: SPACING.sm }}>
+                <Text style={styles.downloadBannerText}>
+                  Downloading study materials. Your first download may take 3–5 minutes depending on your internet connection.
+                </Text>
+                <Text style={styles.downloadBannerStatus}>
+                  {downloadProgress}
+                  {downloadPercent > 0 ? ` ${downloadPercent}%` : ""}
+                </Text>
+              </View>
             </View>
           ) : null}
 
@@ -411,7 +506,32 @@ export function ProfileScreen({ user, isPremium = false, onNavigatePayments, onU
           </Button>
         </View>
       )}
-    </ScrollView>
+      </ScrollView>
+    <Modal
+      animationType="fade"
+      onRequestClose={() => setAboutVisible(false)}
+      transparent
+      visible={aboutVisible}
+    >
+      <View style={styles.aboutBackdrop}>
+        <View style={styles.aboutModal}>
+          <Text style={styles.aboutTitle}>Application Name</Text>
+          <Text style={styles.aboutAppName}>Burka Exam</Text>
+          <Text style={styles.aboutTitle}>Description</Text>
+          <Text style={styles.aboutDescription}>
+            Offline-capable exam preparation app for Ethiopian Grades 9–12 students featuring past national entrance exam questions (2013–2018 E.C.), study notes, and practice tools.
+          </Text>
+          <Text style={styles.aboutTitle}>App Version</Text>
+          <Text style={styles.aboutVersion}>
+            {Constants.expoConfig?.version ?? "1.0.0"}
+          </Text>
+          <Button onPress={() => setAboutVisible(false)} style={styles.aboutCloseButton}>
+            Close
+          </Button>
+        </View>
+      </View>
+    </Modal>
+    </>
   );
 }
 
@@ -477,17 +597,20 @@ const styles = StyleSheet.create({
     justifyContent: "center"
   },
   telegramTextCol: {
-    flex: 1
+    flex: 1,
+    minWidth: 0
   },
   telegramTitleRow: {
     flexDirection: "row",
     alignItems: "center",
+    flexWrap: "wrap",
     gap: 6
   },
   telegramTitle: {
     fontSize: 15,
     fontWeight: "900",
-    color: "#0369A1"
+    color: "#0369A1",
+    flexShrink: 1
   },
   telegramPill: {
     backgroundColor: "#0284C7",
@@ -541,6 +664,98 @@ const styles = StyleSheet.create({
   editButton: {
     marginTop: SPACING.md
   },
+  aboutButton: {
+    marginTop: SPACING.sm
+  },
+  contactRow: {
+    minHeight: 56,
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS.md,
+    paddingHorizontal: SPACING.md,
+    marginBottom: SPACING.md,
+    backgroundColor: COLORS.surfaceMuted
+  },
+  contactIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.primary + "12",
+    marginRight: SPACING.sm
+  },
+  contactTitle: {
+    flex: 1,
+    color: COLORS.text,
+    fontSize: 15,
+    fontWeight: "800"
+  },
+  contactPanel: {
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS.md,
+    padding: SPACING.sm,
+    marginTop: -SPACING.sm,
+    marginBottom: SPACING.md,
+    backgroundColor: COLORS.surfaceMuted
+  },
+  contactAction: {
+    minHeight: 44,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: SPACING.sm,
+    paddingHorizontal: SPACING.sm
+  },
+  contactActionText: {
+    color: COLORS.primary,
+    fontSize: 14,
+    fontWeight: "700"
+  },
+  linkError: {
+    color: COLORS.danger,
+    fontSize: 12,
+    paddingHorizontal: SPACING.sm,
+    paddingTop: SPACING.xs
+  },
+  aboutBackdrop: {
+    flex: 1,
+    justifyContent: "center",
+    padding: SPACING.lg,
+    backgroundColor: "rgba(10, 18, 30, 0.65)"
+  },
+  aboutModal: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.lg,
+    padding: SPACING.xl
+  },
+  aboutTitle: {
+    color: COLORS.textMuted,
+    fontSize: 12,
+    fontWeight: "800",
+    marginTop: SPACING.sm,
+    marginBottom: 4
+  },
+  aboutAppName: {
+    color: COLORS.primary,
+    fontSize: 22,
+    fontWeight: "900"
+  },
+  aboutDescription: {
+    color: COLORS.text,
+    fontSize: 14,
+    lineHeight: 21
+  },
+  aboutVersion: {
+    color: COLORS.text,
+    fontSize: 15,
+    fontWeight: "700"
+  },
+  aboutCloseButton: {
+    marginTop: SPACING.lg
+  },
   passwordButton: {
     marginTop: SPACING.sm
   },
@@ -559,6 +774,28 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontWeight: "700",
     flex: 1
+  },
+  downloadBanner: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    backgroundColor: COLORS.primary + "12",
+    borderColor: COLORS.primary + "30",
+    borderWidth: 1,
+    borderRadius: RADIUS.md,
+    padding: SPACING.md,
+    marginBottom: SPACING.md
+  },
+  downloadBannerText: {
+    color: COLORS.text,
+    fontSize: 12,
+    lineHeight: 18,
+    fontWeight: "600"
+  },
+  downloadBannerStatus: {
+    color: COLORS.primary,
+    fontSize: 12,
+    marginTop: 4,
+    fontWeight: "800"
   },
   offlineButton: {
     marginTop: SPACING.xs

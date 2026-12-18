@@ -26,6 +26,23 @@ function subjectIcon(subject) {
   return key ? SUBJECT_ICONS[key] : "book-outline";
 }
 
+function getSubjectDisplayName(subject) {
+  const code = String(subject?.code || "").toUpperCase();
+  const byCode = {
+    BIO: "Biology",
+    CHEM: "Chemistry",
+    ENG: "English",
+    MATH: "Mathematics",
+    PHYS: "Physics"
+  };
+  if (Object.keys(byCode).some((prefix) => code.includes(prefix))) {
+    return byCode[Object.keys(byCode).find((prefix) => code.includes(prefix))];
+  }
+  const name = String(subject?.name || "");
+  const stripped = name.replace(/^Grade\s*(9|10|11|12)\s*/i, "").trim();
+  return stripped || name;
+}
+
 export function HomeScreen({ user, subjects = [], onSelectSubject }) {
   const studentStream = getStudentStream(user);
   const streamLabel = studentStream === "social" ? "Social Science" : "Natural Science";
@@ -43,16 +60,16 @@ export function HomeScreen({ user, subjects = [], onSelectSubject }) {
       <View style={styles.intro}>
         <Text style={styles.title}>Choose a subject</Text>
         <Text style={styles.subtitle}>
-          {streamLabel} · Pick a Grade 12 subject to practise past exam questions.
+          {streamLabel} · Select a subject to practise Grades 9–12 past exam questions.
         </Text>
       </View>
 
-      <Text style={styles.sectionTitle}>Grade 12 subjects ({grade12Subjects.length})</Text>
+      <Text style={styles.sectionTitle}>Available Subjects ({grade12Subjects.length})</Text>
       {grade12Subjects.length === 0 ? (
         <EmptyState
           icon="library-outline"
-          title="No Grade 12 subjects yet"
-          message={`Grade 12 ${streamLabel} subjects will appear here.`}
+          title="No subjects yet"
+          message={`${streamLabel} subjects will appear here.`}
         />
       ) : (
         <View style={styles.subjectGrid}>
@@ -67,10 +84,10 @@ export function HomeScreen({ user, subjects = [], onSelectSubject }) {
                 <Icon color={COLORS.onPrimary} name={subjectIcon(subject)} size={28} />
               </View>
               <Text numberOfLines={2} style={styles.subjectName}>
-                {subject.name}
+                {getSubjectDisplayName(subject)}
               </Text>
               <View style={styles.gradePill}>
-                <Text style={styles.gradePillText}>Grade 12</Text>
+                <Text style={styles.gradePillText}>Grades 9–12</Text>
               </View>
               <View style={styles.cardFooter}>
                 <Text style={styles.cardFooterText}>Practice Exams</Text>

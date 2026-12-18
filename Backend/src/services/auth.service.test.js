@@ -41,30 +41,30 @@ const { login, register } = await import("./auth.service.js");
 
 test("login rejects unknown email with 401", async () => {
   await assert.rejects(
-    () => login({ email: "nobody@example.com", password: "secret123" }),
+    () => login({ email: "nobody@gmail.com", password: "secret123" }),
     (err) => err.status === 401
   );
 });
 
 test("login rejects suspended account with 403", async () => {
-  usersByEmail.set("suspended@example.com", makeUser({ email: "suspended@example.com", password: "pw", status: "suspended" }));
+  usersByEmail.set("suspended@gmail.com", makeUser({ email: "suspended@gmail.com", password: "pw", status: "suspended" }));
   await assert.rejects(
-    () => login({ email: "suspended@example.com", password: "pw" }),
+    () => login({ email: "suspended@gmail.com", password: "pw" }),
     (err) => err.status === 403
   );
 });
 
 test("login rejects wrong password with 401", async () => {
-  usersByEmail.set("user@example.com", makeUser({ email: "user@example.com", password: "correctpw" }));
+  usersByEmail.set("user@gmail.com", makeUser({ email: "user@gmail.com", password: "correctpw" }));
   await assert.rejects(
-    () => login({ email: "user@example.com", password: "wrongpw" }),
+    () => login({ email: "user@gmail.com", password: "wrongpw" }),
     (err) => err.status === 401
   );
 });
 
 test("login succeeds and returns token + user", async () => {
-  const result = await login({ email: "user@example.com", password: "correctpw" });
-  assert.equal(result.user.email, "user@example.com");
+  const result = await login({ email: "user@gmail.com", password: "correctpw" });
+  assert.equal(result.user.email, "user@gmail.com");
   assert.equal(result.user.role, "student");
   assert.equal(typeof result.token, "string");
   assert.ok(result.token.split(".").length === 3, "Expected JWT format");
@@ -72,22 +72,22 @@ test("login succeeds and returns token + user", async () => {
 
 test("register rejects duplicate email with 409", async () => {
   await assert.rejects(
-    () => register({ email: "user@example.com", password: "whatever123", displayName: "Dup" }),
+    () => register({ email: "user@gmail.com", password: "whatever123", displayName: "Dup" }),
     (err) => err.status === 409
   );
 });
 
 test("register creates student user and returns token", async () => {
   const result = await register({
-    email: "New@Example.com",
+    email: "New@gmail.com",
     password: "password123",
     displayName: "New User",
     phoneNumber: "0911"
   });
-  assert.equal(result.user.email, "new@example.com");
+  assert.equal(result.user.email, "new@gmail.com");
   assert.equal(result.user.role, "student");
   assert.equal(result.user.status, "active");
   assert.equal(typeof result.token, "string");
-  const stored = createdUsers.find((u) => u.email === "new@example.com");
+  const stored = createdUsers.find((u) => u.email === "new@gmail.com");
   assert.equal(stored.passwordHash, "hashed:password123");
 });

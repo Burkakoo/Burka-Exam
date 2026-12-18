@@ -179,6 +179,8 @@ npm start
 For a physical device or Android emulator, set
 `EXPO_PUBLIC_API_URL` to an address reachable from that device. `localhost`
 inside a device refers to the device itself, not the development computer.
+See [Mobile/CONFIGCAT_SETUP.md](./Mobile/CONFIGCAT_SETUP.md) to configure
+remote feature flags and maintenance mode.
 
 ## API endpoints
 

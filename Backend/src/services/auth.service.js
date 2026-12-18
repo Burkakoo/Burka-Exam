@@ -1,8 +1,14 @@
 import { signToken } from "../config/jwt.js";
 import { User } from "../models/User.js";
+import { GMAIL_REGEX, normalizeAuthEmail } from "../validators/auth.validator.js";
 
 export async function register({ email, password, displayName, phoneNumber }) {
-  const normalizedEmail = String(email).trim().toLowerCase();
+  const normalizedEmail = normalizeAuthEmail(email);
+  if (!GMAIL_REGEX.test(normalizedEmail)) {
+    const error = new Error("Only @gmail.com email addresses are allowed.");
+    error.status = 400;
+    throw error;
+  }
   const existingUser = await User.findOne({ email: normalizedEmail });
 
   if (existingUser) {
@@ -36,7 +42,12 @@ export async function register({ email, password, displayName, phoneNumber }) {
 }
 
 export async function login({ email, password }) {
-  const normalizedEmail = String(email).trim().toLowerCase();
+  const normalizedEmail = normalizeAuthEmail(email);
+  if (!GMAIL_REGEX.test(normalizedEmail)) {
+    const error = new Error("Only @gmail.com email addresses are allowed.");
+    error.status = 400;
+    throw error;
+  }
   const user = await User.findOne({ email: normalizedEmail });
 
   if (!user || user.status === "deleted") {

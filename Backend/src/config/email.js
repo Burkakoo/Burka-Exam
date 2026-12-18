@@ -42,10 +42,10 @@ export async function sendEmail({ to, subject, html }) {
       }
 
       const data = await res.json();
-      logger.info("Email sent via Resend API", { to, subject, id: data.id });
+      logger.info("Email sent via Resend API", { id: data.id });
       return data;
     } catch (error) {
-      logger.error("Failed to send email via Resend API", { to, subject, error: error.message });
+      logger.error("Failed to send email via Resend API", { error: error.message });
       throw error;
     }
   }
@@ -74,10 +74,10 @@ export async function sendEmail({ to, subject, html }) {
       }
 
       const data = await res.json();
-      logger.info("Email sent via Brevo API", { to, subject, messageId: data.messageId });
+      logger.info("Email sent via Brevo API", { messageId: data.messageId });
       return data;
     } catch (error) {
-      logger.error("Failed to send email via Brevo API", { to, subject, error: error.message });
+      logger.error("Failed to send email via Brevo API", { error: error.message });
       throw error;
     }
   }
@@ -90,10 +90,10 @@ export async function sendEmail({ to, subject, html }) {
       subject,
       html
     });
-    logger.info("Email sent via SMTP", { to, subject, messageId: info.messageId });
+    logger.info("Email sent via SMTP", { messageId: info.messageId });
     return info;
   } catch (error) {
-    logger.error("Failed to send email via SMTP", { to, subject, error: error.message });
+    logger.error("Failed to send email via SMTP", { error: error.message });
     throw error;
   }
 }

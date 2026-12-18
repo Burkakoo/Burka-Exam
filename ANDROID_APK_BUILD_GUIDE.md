@@ -176,7 +176,7 @@ Mobile/android/app/build/outputs/apk/release/app-release.apk
    ### 🔗 Links
    - Backend API: https://burka-exam-backend.onrender.com
    - Web Portal: https://burkakoo.github.io/Burka-Exam
-   - Telegram: https://t.me/Ethio_student_preparetion
+   - Telegram: https://t.me/Burka_Exam
 
    ### 📝 Changelog
    - Initial release
@@ -269,6 +269,10 @@ When you make changes:
    - Upload new APK: `burka-exam-v1.0.1.apk`
 
 4. **Add changelog** in release notes
+
+ConfigCat settings such as maintenance mode can be changed without rebuilding
+the APK. See [Mobile/CONFIGCAT_SETUP.md](./Mobile/CONFIGCAT_SETUP.md) for SDK
+key setup and the available maintenance settings.
 
 ---
 

@@ -10,7 +10,8 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "android": {
-      "versionCode": 36,
+      "softwareKeyboardLayoutMode": "resize",
+      "versionCode": 38,
       "permissions": [
         "INTERNET",
         "ACCESS_NETWORK_STATE"
