@@ -58,6 +58,40 @@ export async function submitPayment(request, response) {
       payment
     });
   } catch (error) {
+    if (error?.code === 11000) {
+      if (clientMutationId) {
+        const existingByMutation = await Payment.findOne({
+          userId: request.user._id,
+          clientMutationId
+        });
+        if (existingByMutation) {
+          return response.status(200).json({
+            message: "This payment has already been submitted.",
+            payment: existingByMutation,
+            replayed: true
+          });
+        }
+      }
+
+      if (ref) {
+        const existing = await Payment.findOne({ transactionReference: ref });
+        if (existing) {
+          if (String(existing.userId) === String(request.user._id)) {
+            return response.status(200).json({
+              message: "This payment has already been submitted.",
+              payment: existing,
+              replayed: true
+            });
+          }
+          return response.status(409).json({
+            error: "This transaction reference has already been submitted."
+          });
+        }
+      }
+      return response.status(409).json({
+        error: "A payment with these details already exists."
+      });
+    }
     console.error(error);
     return response.status(500).json({ error: "Failed to submit payment." });
   }

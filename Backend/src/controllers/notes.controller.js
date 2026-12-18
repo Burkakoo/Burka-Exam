@@ -168,7 +168,9 @@ export async function updateNote(request, response) {
     ];
     for (const field of fields) {
       if (request.body[field] !== undefined) {
-        note[field] = request.body[field];
+        const value = request.body[field];
+        const objectIdField = ["subjectId", "chapterId", "questionId"].includes(field);
+        note[field] = objectIdField && (value === "" || value === null) ? undefined : value;
       }
     }
 
@@ -606,4 +608,3 @@ async function applyExamAttemptChange(userId, change) {
     { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
   );
 }
-

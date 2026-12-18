@@ -14,11 +14,15 @@ export const registerUser = asyncHandler(async (request, response) => {
     throw new ValidationError("Email, password, and displayName are required.");
   }
 
+  const normalizedEmail = String(email).trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    throw new ValidationError("Please enter a valid email address.");
+  }
+
   if (String(password).length < 8) {
     throw new ValidationError("Password must be at least 8 characters long.");
   }
 
-  const normalizedEmail = String(email).trim().toLowerCase();
   const normalizedPhone = phoneNumber && String(phoneNumber).trim() ? String(phoneNumber).trim() : undefined;
   const existingUser = await User.findOne({ email: normalizedEmail });
 
@@ -208,6 +212,10 @@ export const resendVerificationOTP = asyncHandler(async (request, response) => {
   }
 
   const normalizedEmail = String(email).trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    throw new ValidationError("Please enter a valid email address.");
+  }
+
   const user = await User.findOne({ email: normalizedEmail });
 
   if (!user) {
@@ -305,6 +313,10 @@ export const forgotPassword = asyncHandler(async (request, response) => {
   }
 
   const normalizedEmail = String(email).trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    throw new ValidationError("Please enter a valid email address.");
+  }
+
   const user = await User.findOne({ email: normalizedEmail });
 
   // Always return success to prevent email enumeration
@@ -535,7 +547,20 @@ export const updateProfile = asyncHandler(async (request, response) => {
   const updates = {};
   if (displayName) updates.displayName = displayName;
   if (phoneNumber !== undefined) updates.phoneNumber = phoneNumber;
-  if (email) updates.email = email.trim().toLowerCase();
+  if (email) {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      throw new ValidationError("Please enter a valid email address.");
+    }
+    const conflict = await User.findOne({
+      email: normalizedEmail,
+      _id: { $ne: request.user._id }
+    });
+    if (conflict) {
+      throw new ConflictError("Another account is already registered with this email address.");
+    }
+    updates.email = normalizedEmail;
+  }
   if (telegramLink !== undefined) updates["profile.telegramLink"] = telegramLink;
   if (qa !== undefined) updates["profile.qa"] = qa;
   if (typeof notifications === "boolean") updates.notifications = notifications;
@@ -543,7 +568,7 @@ export const updateProfile = asyncHandler(async (request, response) => {
   const user = await User.findByIdAndUpdate(
     request.user._id,
     { $set: updates },
-    { new: true }
+    { new: true, runValidators: true }
   ).select("-passwordHash");
 
   if (!user) {

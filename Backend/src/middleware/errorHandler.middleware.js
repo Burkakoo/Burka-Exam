@@ -43,6 +43,35 @@ export class ConflictError extends AppError {
 
 // Centralized error handler middleware
 export function errorHandler(error, request, response, next) {
+  if (error?.code === 11000) {
+    const field = Object.keys(error?.keyPattern || error?.keyValue || {})[0];
+    const message = field
+      ? `An account or record with this ${field} already exists.`
+      : "A record with these details already exists.";
+    logger.warn(message, {
+      statusCode: 409,
+      path: request.path,
+      method: request.method,
+      userId: request.user?._id,
+      isOperational: true
+    });
+    return response.status(409).json({ error: message });
+  }
+
+  if (error?.name === "ValidationError" || error?.name === "CastError") {
+    const message = error?.name === "CastError"
+      ? "One or more submitted values is invalid."
+      : error.message;
+    logger.warn(message, {
+      statusCode: 400,
+      path: request.path,
+      method: request.method,
+      userId: request.user?._id,
+      isOperational: true
+    });
+    return response.status(400).json({ error: message });
+  }
+
   if (
     error.name === "MongooseError" ||
     error.name === "MongoNetworkError" ||
