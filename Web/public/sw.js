@@ -416,6 +416,7 @@ self.addEventListener("fetch", (event) => {
 
   // 3. Handle POST /api/auth/login & /api/auth/refresh-token for seamless offline session recovery
   if (
+    url.origin === self.location.origin &&
     request.method === "POST" &&
     (url.pathname === "/api/auth/login" || url.pathname === "/api/auth/refresh-token")
   ) {
