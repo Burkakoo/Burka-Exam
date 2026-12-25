@@ -1,0 +1,957 @@
+[
+  {
+    "questionNumber": 1,
+    "grade": "Grade 11",
+    "unitKey": "G11_U4",
+    "topic": "Unit 4: Dynamics — Work Done by a Constant Force (Vector Dot Product)",
+    "difficulty": "medium",
+    "prompt": "A 25 kg box is dragged on a rough horizontal x-y plane from r₁→ = (1.3 î + 1.4 ĵ) m to r₂→ = (8.3 î + 2.9 ĵ) m by a force F→ = (4 î − 6 ĵ) N. How much work is done by the force?",
+    "options": ["19.0 J", "37.0 J", "15.8 J", "−75.6 J"],
+    "correctAnswer": "A",
+    "explanation": "Step 1: Compute the displacement vector Δr→ = r₂→ − r₁→:\nΔr→ = (8.3 − 1.3) î + (2.9 − 1.4) ĵ = (7.0 î + 1.5 ĵ) m.\n\nStep 2: Calculate work using the scalar (dot) product W = F→ · Δr→:\nW = (4)(7.0) + (−6)(1.5) = 28.0 − 9.0 = 19.0 J.\n\nNote that the box's mass (25 kg) is extraneous information when computing work done specifically by F→. Therefore, the correct answer is A (19.0 J).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 2,
+    "grade": "Grade 10",
+    "unitKey": "G10_U4_CE",
+    "topic": "Unit 4: Static and Current Electricity — Series-Parallel Resistor Networks",
+    "difficulty": "medium",
+    "prompt": "Two resistors with resistance of 3 Ω and 6 Ω are connected in parallel, and their combination is connected in series to a 4 Ω resistor. If the overall combination of the resistors is connected to a 12 V source, how much is the voltage drop across the 6 Ω resistor?",
+    "options": ["8 V", "4 V", "2 V", "12 V"],
+    "correctAnswer": "B",
+    "explanation": "Step 1: Find the equivalent resistance of the 3 Ω and 6 Ω parallel combination:\nRₚ = (3 × 6) / (3 + 6) = 18 / 9 = 2 Ω.\n\nStep 2: Add the 4 Ω series resistor to find total resistance:\nR_total = Rₚ + 4 Ω = 2 Ω + 4 Ω = 6 Ω.\n\nStep 3: Find the total circuit current using Ohm's Law:\nI = V / R_total = 12 V / 6 Ω = 2 A.\n\nStep 4: Since parallel branches share the same voltage, the voltage across the 6 Ω resistor equals the voltage across Rₚ:\nV₆Ω = Vₚ = I · Rₚ = 2 A × 2 Ω = 4 V.\nHence, Option B (4 V) is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": "q2_expl.png"
+  },
+  {
+    "questionNumber": 3,
+    "grade": "Grade 9",
+    "unitKey": "G9_U4_NEWTON",
+    "topic": "Unit 4: Force, Work, Energy and Power — Newton's Second Law of Motion",
+    "difficulty": "easy",
+    "prompt": "A constant force of 250.0 N is applied horizontally on a box that lays on a horizontal frictionless surface. If the box accelerates with 4.0 m/s², what is its mass?",
+    "options": ["125.0 kg", "41.7 kg", "10.4 kg", "62.5 kg"],
+    "correctAnswer": "D",
+    "explanation": "On a horizontal frictionless surface, the net horizontal force is F_net = 250.0 N.\nBy Newton's Second Law (F_net = m · a):\nm = F_net / a = 250.0 N / (4.0 m/s²) = 62.5 kg.\nTherefore, the correct answer is D (62.5 kg).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 4,
+    "grade": "Grade 11",
+    "unitKey": "G11_U4",
+    "topic": "Unit 4: Dynamics — Center of Mass of a Discrete Particle System",
+    "difficulty": "medium",
+    "prompt": "Four masses are placed on the corners of a square on the x-y plane as shown in the figure below, where m₁ = m₂ = 200 g and m₃ = m₄ = 500 g. Where is the center of mass (x_cm, y_cm) of the system?",
+    "options": ["(25, 37.14) cm", "(25, 25) cm", "(37.14, 50) cm", "(35.71, 25) cm"],
+    "correctAnswer": "D",
+    "explanation": "Read the coordinates of each mass from the figure:\n• m₁ = 200 g at (0, 0) cm\n• m₂ = 200 g at (0, 50) cm\n• m₃ = 500 g at (50, 50) cm\n• m₄ = 500 g at (50, 0) cm\nTotal mass: M = 200 + 200 + 500 + 500 = 1400 g.\nx_cm = [200(0) + 200(0) + 500(50) + 500(50)] / 1400 = 50,000 / 1400 = 35.71 cm.\ny_cm = [200(0) + 200(50) + 500(50) + 500(0)] / 1400 = 35,000 / 1400 = 25.00 cm.\nTherefore, (x_cm, y_cm) = (35.71, 25) cm (Option D).",
+    "diagramFile": "q4_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 5,
+    "grade": "Grade 9",
+    "unitKey": "G9_U1",
+    "topic": "Unit 1: Physics and Human Society — Ethiopian Physical Society (EPS)",
+    "difficulty": "easy",
+    "prompt": "Ethiopian Physical Society is established by interested Ethiopian physics professionals to:",
+    "options": [
+      "Prepare physics curriculum under the ministry of education directives.",
+      "Contribute its own share to promote physics education and research.",
+      "Take part in election and participate in government formation.",
+      "Monitor and supervise the curriculum implementation in Ethiopian high schools."
+    ],
+    "correctAnswer": "B",
+    "explanation": "The Ethiopian Physical Society (EPS) is a non-governmental, non-political professional scientific society founded by Ethiopian physicists to promote physics education, research, and scientific collaboration across the country. Curriculum preparation and school supervision are duties of the Ministry of Education, not EPS. Thus, Option B is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 6,
+    "grade": "Grade 12",
+    "unitKey": "G12_U4",
+    "topic": "Unit 4: Electromagnetism — Magnetic Field of a Current Loop",
+    "difficulty": "medium",
+    "prompt": "A rectangular wire loop is connected to a 3 V battery as shown below. What will happen to the direction of the magnetic field inside the loop if the terminals of the battery are reversed?",
+    "options": [
+      "It will change from into the plane to out of the plane.",
+      "It will change from out of the plane to into the plane.",
+      "It will change from counterclockwise to clockwise.",
+      "It will change from clockwise to counterclockwise."
+    ],
+    "correctAnswer": "A",
+    "explanation": "Step 1 (Initial current direction): In the circuit symbol for the 3 V battery, the longer plate on the left is the positive (+) terminal and the shorter thicker plate on the right is the negative (−) terminal. Conventional current therefore leaves the left plate, moves left, up, right, and down into the right plate — a CLOCKWISE circulation.\nStep 2 (Initial magnetic field): By the Right-Hand Rule, curling your fingers clockwise around the loop points your thumb INTO THE PLANE of the page inside the loop.\nStep 3 (After reversing terminals): The current becomes counterclockwise, so the magnetic field inside the loop reverses to point OUT OF THE PLANE. Thus, Option A is correct.",
+    "diagramFile": "q6_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 7,
+    "grade": "Grade 12",
+    "unitKey": "G12_U4",
+    "topic": "Unit 4: Electromagnetism — Magnetic Field Around a Long Straight Conductor",
+    "difficulty": "easy",
+    "prompt": "The magnetic field created by a current-carrying wire at a point from the wire will:",
+    "options": [
+      "Increase exponentially with the increase in the magnitude of the current.",
+      "Decrease linearly with the increase in the magnitude of the current.",
+      "Decrease exponentially with the increase in the magnitude of the current.",
+      "Increase linearly with the increase in the magnitude of the current."
+    ],
+    "correctAnswer": "D",
+    "explanation": "For a long straight current-carrying wire, the magnetic field magnitude at perpendicular distance r is:\nB = (μ₀ · I) / (2πr).\nAt a fixed distance r, B is directly proportional to I (B ∝ I), meaning B increases linearly as the magnitude of the current increases. Hence, Option D is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 8,
+    "grade": "Grade 11",
+    "unitKey": "G11_U7",
+    "topic": "Unit 7: Nuclear Physics — Radioactive Decay Constant and Half-Life",
+    "difficulty": "easy",
+    "prompt": "The iodine isotope ¹³¹I, which has an eight-day half-life, is used in nuclear medicine. What is the decay constant of the isotope? (ln 2 = 0.693)",
+    "options": ["5.64 day⁻¹", "8.66 × 10⁻² day⁻¹", "1.17 × 10⁻² day⁻¹", "12.5 day⁻¹"],
+    "correctAnswer": "B",
+    "explanation": "The radioactive decay constant λ and half-life T₁/₂ are related by:\nλ = ln(2) / T₁/₂.\nSubstituting ln(2) = 0.693 and T₁/₂ = 8 days:\nλ = 0.693 / 8 day = 0.086625 day⁻¹ ≈ 8.66 × 10⁻² day⁻¹.\nTherefore, the correct answer is Option B.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 9,
+    "grade": "Grade 10",
+    "unitKey": "G10_U2",
+    "topic": "Unit 2: Uniformly Accelerated Motion — One-Dimensional Relative Velocity",
+    "difficulty": "medium",
+    "prompt": "The velocity of car B with respect to a passenger in car A is 80 km/hr towards West. If the velocity of car A with respect to the ground is 30 km/hr towards East, what would be the velocity of car B with respect to the ground?",
+    "options": [
+      "50 km/hr towards West",
+      "50 km/hr towards East",
+      "110 km/hr towards East",
+      "110 km/hr towards West"
+    ],
+    "correctAnswer": "A",
+    "explanation": "Choose East as the positive (+) direction and West as the negative (−) direction:\n• Velocity of B relative to A: v_BA = v_B − v_A = −80 km/hr.\n• Velocity of A relative to ground: v_A = +30 km/hr.\nSolve for v_B:\nv_B = v_BA + v_A = −80 km/hr + 30 km/hr = −50 km/hr.\nThe negative sign indicates West, so car B travels at 50 km/hr towards West (Option A).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 10,
+    "grade": "Grade 12",
+    "unitKey": "G12_U2",
+    "topic": "Unit 2: Two-Dimensional Motion — Rotational Kinematics About a Fixed Axis",
+    "difficulty": "medium",
+    "prompt": "Which one of the following statements correctly describes the rotation of an object around a fixed axis?",
+    "options": [
+      "Angular acceleration is perpendicular to the plane of rotation and in the same direction as angular velocity if the rotation rate is increasing.",
+      "Particles in the object that are closer to the axis will have different angular displacement from particles that are far from it.",
+      "Particles in the object closer to the axis will have larger angular velocity than particles that are farther from the axis.",
+      "Particles that are closer to the axis will have similar translational displacement from particles that are far from it."
+    ],
+    "correctAnswer": "A",
+    "explanation": "For a rigid body rotating about a fixed axis:\n• Both angular velocity ω→ and angular acceleration α→ are axial vectors directed along the axis of rotation (perpendicular to the plane of rotation). When the rotation rate speeds up, α→ points in the same direction as ω→ (Option A is TRUE).\n• Why others are false: All particles of a rigid body share the EXACT SAME angular displacement Δθ and angular velocity ω (disproving B and C), while translational (arc) displacement s = rθ increases with distance r from the axis (disproving D).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 11,
+    "grade": "Grade 12",
+    "unitKey": "G12_U5",
+    "topic": "Unit 5: Basics of Electronics — Digital Logic Gates (OR & NAND)",
+    "difficulty": "medium",
+    "prompt": "The logic circuit shown below consists of OR and NAND gates. Which of the following tables represents the correct truth table for the circuit?",
+    "options": [
+      "Truth Table A: (0,0)→1, (0,1)→0, (1,0)→0, (1,1)→1",
+      "Truth Table B: (0,0)→0, (0,1)→1, (1,0)→0, (1,1)→1",
+      "Truth Table C: (0,0)→0, (0,1)→1, (1,0)→1, (1,1)→0",
+      "Truth Table D: (0,0)→1, (0,1)→0, (1,0)→1, (1,1)→0"
+    ],
+    "correctAnswer": "D",
+    "explanation": "Trace the Boolean expression through the circuit:\n• Output of the OR gate: X = A + B.\n• The NAND gate takes inputs X = (A + B) and B, producing C = NOT[(A + B) · B].\nBy the absorption law of Boolean algebra, (A + B) · B = B, so C = NOT(B) = B̄!\nVerify row-by-row:\n• A = 0, B = 0 → OR = 0 → NAND(0, 0) = 1\n• A = 0, B = 1 → OR = 1 → NAND(1, 1) = 0\n• A = 1, B = 0 → OR = 1 → NAND(1, 0) = 1\n• A = 1, B = 1 → OR = 1 → NAND(1, 1) = 0\nThis matches Truth Table D exactly.",
+    "diagramFile": "q11_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 12,
+    "grade": "Grade 10",
+    "unitKey": "G10_U6",
+    "topic": "Unit 6: Electromagnetic Waves and Geometrical Optics — Primary Colors of Light",
+    "difficulty": "easy",
+    "prompt": "Which one of the following sets contains only primary colors?",
+    "options": ["{red, blue, orange}", "{blue, green, red}", "{green, blue, black}", "{red, green, yellow}"],
+    "correctAnswer": "B",
+    "explanation": "In physics (additive color mixing of light), the three primary colors are Red, Green, and Blue (RGB), which combine in equal intensities to produce white light. Orange and yellow are secondary/composite colors of light, and black is the absence of visible light. Therefore, Option B is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 13,
+    "grade": "Grade 9",
+    "unitKey": "G9_U3",
+    "topic": "Unit 3: Motion in a Straight Line — Displacement-Time Graphs",
+    "difficulty": "easy",
+    "prompt": "The graph shown below represents the motion of a car along a straight line. What are the magnitudes of the velocities of the car for the first 4 seconds and the last 4 seconds, respectively?",
+    "options": ["0 m/s and 20 m/s", "20 m/s and 0 m/s", "20 m/s and 20 m/s", "10 m/s and 0 m/s"],
+    "correctAnswer": "B",
+    "explanation": "The velocity on a displacement-time (s-t) graph equals the slope Δs / Δt:\n• First 4 seconds (t = 0 s to t = 4 s): Displacement increases linearly from 0 m to 80 m.\n  v₁ = (80 m − 0 m) / (4 s − 0 s) = 80 / 4 = 20 m/s.\n• Last 4 seconds (t = 6 s to t = 10 s): The graph follows the constant horizontal grid line at s = 80 m (the car is at rest).\n  v₂ = (80 m − 80 m) / (10 s − 6 s) = 0 m/s.\nTherefore, the velocities are 20 m/s and 0 m/s (Option B).",
+    "diagramFile": "q13_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 14,
+    "grade": "Grade 12",
+    "unitKey": "G12_U5",
+    "topic": "Unit 5: Basics of Electronics — Bipolar Junction Transistors (NPN Symbol)",
+    "difficulty": "easy",
+    "prompt": "Which of the following is a correct schematic symbol for an NPN transistor with its labelled terminals?",
+    "options": [
+      "Diagram A: Base on left (vertical bar), Collector at upper-right, Emitter at lower-right.",
+      "Diagram B: Emitter on left, Collector at upper-right, Base at lower-right.",
+      "Diagram C: Emitter on left, Collector at upper-right, Base at lower-right (double-headed arrow).",
+      "Diagram D: Emitter on left, Collector at upper-right, Base at lower-right."
+    ],
+    "correctAnswer": "A",
+    "explanation": "In a standard Bipolar Junction Transistor (BJT) schematic symbol:\n• The Base (B) is always the terminal connected perpendicularly to the central vertical bar.\n• The Collector (C) and Emitter (E) are the two angled leads branching off the bar.\nOnly Diagram A correctly labels the Base on the central bar, Collector at the upper angled lead, and Emitter at the lower angled lead (B, C, and D all mislabel the Base as Emitter).\n[Diagram Note: In a textbook NPN transistor symbol, the Emitter lead also carries an outward-pointing arrow pointing away from the Base ('Not Pointing iN'), which was omitted when the source PDF redrew Diagram A.]",
+    "diagramFile": "q14_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 15,
+    "grade": "Grade 12",
+    "unitKey": "G12_U3",
+    "topic": "Unit 3: Fluid Mechanics — Volume Flow Rate and Equation of Continuity",
+    "difficulty": "medium",
+    "prompt": "A water hose of diameter 4 cm is connected to a tap of diameter 6 cm. The water flow rate from the tap is 1.57 × 10⁻⁴ m³/s. What will be the speed of the water in the hose?",
+    "options": ["0.125 m/s", "0.393 m/s", "0.174 m/s", "0.560 m/s"],
+    "correctAnswer": "A",
+    "explanation": "By the Equation of Continuity for an incompressible fluid, the volume flow rate Q = A · v is constant through both the tap and the hose:\n• Hose diameter d = 4 cm = 0.04 m ⇒ radius r = d/2 = 0.02 m.\n• Cross-sectional area of hose: A = πr² = 3.14 × (0.02 m)² = 3.14 × 4 × 10⁻⁴ = 1.256 × 10⁻³ m².\n• Water speed in the hose: v = Q / A = (1.57 × 10⁻⁴ m³/s) / (1.256 × 10⁻³ m²) = 0.125 m/s.\n(Note: The tap diameter of 6 cm is not needed since Q is already given.) Thus, Option A is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 16,
+    "grade": "Grade 10",
+    "unitKey": "G10_U5",
+    "topic": "Unit 5: Magnetism — Oersted's Experiment",
+    "difficulty": "easy",
+    "prompt": "Suppose you want to check, without any touch, if there is a current flowing through a wire or not. Which one of the following devices is used?",
+    "options": ["Test light", "Voltmeter", "Compass", "Ohmmeter"],
+    "correctAnswer": "C",
+    "explanation": "As demonstrated by Hans Christian Oersted, an electric current flowing through a wire creates a surrounding magnetic field that deflects a nearby magnetic compass needle WITHOUT making physical electrical contact. By contrast, a test light, voltmeter, and ohmmeter all require direct physical contact with the circuit. Hence, Option C (Compass) is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 17,
+    "grade": "Grade 9",
+    "unitKey": "G9_U5",
+    "topic": "Unit 5: Simple Machines — Classes of Levers",
+    "difficulty": "easy",
+    "prompt": "Which one of the following statements describes the characteristics of a third-order lever?",
+    "options": [
+      "The load is between the effort and fulcrum.",
+      "The fulcrum is between the load and the effort.",
+      "The effort distance is greater than load distance.",
+      "The effort is between the load and the fulcrum."
+    ],
+    "correctAnswer": "D",
+    "explanation": "Recall the 'FLE 1-2-3' mnemonic for what lies in the middle of each class of lever:\n• First-order lever: Fulcrum in the middle (Option B).\n• Second-order lever: Load in the middle (Option A; effort distance > load distance).\n• Third-order lever: Effort in the middle, between the load and the fulcrum (Option D; examples include tweezers, tongs, and the human forearm). Thus, Option D is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 18,
+    "grade": "Grade 10",
+    "unitKey": "G10_U4_ES",
+    "topic": "Unit 4: Static and Current Electricity — Equipotential Lines",
+    "difficulty": "easy",
+    "prompt": "Which one of the following statements correctly describes the characteristics of equipotential lines?",
+    "options": [
+      "For a point charge, the equipotential lines are straight lines and parallel to each other.",
+      "For a uniform electric field, the equipotential lines are parallel to that of the field lines.",
+      "Electric potential difference is non-zero between two points on different equipotential lines.",
+      "Electric potential difference is non-zero between two points on the same equipotential line."
+    ],
+    "correctAnswer": "C",
+    "explanation": "By definition, every point on a given equipotential line has the same electric potential (so ΔV = 0 along the same line, disproving D), whereas two different equipotential lines represent distinct potential values, so ΔV ≠ 0 between them (Option C is TRUE). Also: for a point charge equipotentials are concentric circles (disproving A), and equipotential lines are always PERPENDICULAR to electric field lines (disproving B).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 19,
+    "grade": "Grade 11",
+    "unitKey": "G11_U7",
+    "topic": "Unit 7: Nuclear Physics — Strong Nuclear Force",
+    "difficulty": "easy",
+    "prompt": "A strong nuclear force is:",
+    "options": [
+      "An attractive force between the nucleus and the electrons around the nucleus.",
+      "A short-range attractive force that acts between nucleons in the nucleus.",
+      "A short-range repulsive force that acts between protons in the nucleus.",
+      "A short-range force which acts inside the individual nucleons, and can split a neutron into a proton and electron."
+    ],
+    "correctAnswer": "B",
+    "explanation": "The strong nuclear force is the powerful, very short-range (≈ 10⁻¹⁵ m) attractive force that binds nucleons (protons and neutrons) together inside an atomic nucleus, overcoming the electrostatic repulsion between protons (Option B). Option A describes the electrostatic force, Option C describes Coulomb repulsion, and Option D describes the weak nuclear force responsible for beta decay.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 20,
+    "grade": "Grade 9",
+    "unitKey": "G9_U4",
+    "topic": "Unit 4: Force, Work, Energy and Power — Gravitational Potential Energy",
+    "difficulty": "easy",
+    "prompt": "Consider two objects A and B, where A has twice the mass of B. If object B is raised to a height h above the ground and object A is raised to a height h/2, which of the following is correct about their gravitational potential energies?",
+    "options": [
+      "The gravitational potential energy of A is equal to that of B.",
+      "The gravitational potential energy of A is twice that of B.",
+      "The gravitational potential energy of B is twice that of A.",
+      "The gravitational potential energy of A is 4 times that of B."
+    ],
+    "correctAnswer": "A",
+    "explanation": "Let m_B = m, so m_A = 2m.\n• PE_B = m_B · g · h_B = mgh.\n• PE_A = m_A · g · h_A = (2m) · g · (h/2) = mgh.\nSince PE_A = PE_B = mgh, their gravitational potential energies are equal (Option A).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 21,
+    "grade": "Grade 10",
+    "unitKey": "G10_U3",
+    "topic": "Unit 3: Elasticity and Static Equilibrium — Stress and Strain",
+    "difficulty": "easy",
+    "prompt": "A quantity that describes deformation of materials that is given by fractional change in length or volume is:",
+    "options": ["Stress", "Strain", "Elasticity", "Density"],
+    "correctAnswer": "B",
+    "explanation": "Strain is the dimensionless measure of material deformation defined as the fractional change in dimension: tensile/compressive strain = ΔL / L₀, and bulk (volume) strain = ΔV / V₀. Stress is the restoring force per unit area (F / A). Therefore, Option B (Strain) is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 22,
+    "grade": "Grade 10",
+    "unitKey": "G10_U4_ES",
+    "topic": "Unit 4: Static and Current Electricity — Electric Field Intensity",
+    "difficulty": "easy",
+    "prompt": "Electric field at a point is defined as the electric:",
+    "options": [
+      "Force per unit mass that a test charge experiences when placed at that point.",
+      "Force that a positive test charge exerts on another point charge placed at that point.",
+      "Potential energy per unit charge of a test charge placed at that point.",
+      "Force per unit charge that a positive test charge experiences when placed at that point."
+    ],
+    "correctAnswer": "D",
+    "explanation": "The electric field vector E→ at a point in space is defined as the electrostatic force F→ experienced per unit positive test charge q₀ placed at that point: E→ = F→ / q₀ (SI unit: N/C). Note that Option C defines electric potential (V = U/q), not electric field. Thus, Option D is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 23,
+    "grade": "Grade 10",
+    "unitKey": "G10_U4_CE",
+    "topic": "Unit 4: Static and Current Electricity — Ohm's Law",
+    "difficulty": "easy",
+    "prompt": "A current of 6 A flows in a hot plate when the potential difference between the terminals is 102 V. How much current will flow if the potential difference is reduced to 68 V for a plate that obeys Ohm's law?",
+    "options": ["2 A", "4 A", "6 A", "3.4 A"],
+    "correctAnswer": "B",
+    "explanation": "Since the hot plate obeys Ohm's law, its resistance R remains constant:\nStep 1: R = V₁ / I₁ = 102 V / 6 A = 17 Ω.\nStep 2: For V₂ = 68 V, I₂ = V₂ / R = 68 V / 17 Ω = 4 A.\nAlternatively, by direct proportionality: I₂ = 6 A × (68 / 102) = 6 × (2/3) = 4 A (Option B).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 24,
+    "grade": "Grade 9",
+    "unitKey": "G9_U3",
+    "topic": "Unit 3: Motion in a Straight Line — Uniform (Constant) Acceleration",
+    "difficulty": "easy",
+    "prompt": "A car is moving with a constant acceleration. This means that:",
+    "options": [
+      "Its velocity changes equally with equal intervals of time.",
+      "It moves with constant speed.",
+      "It moves with constant velocity.",
+      "Its position changes equally with equal intervals of time."
+    ],
+    "correctAnswer": "A",
+    "explanation": "Acceleration is the rate of change of velocity: a = Δv / Δt. Constant acceleration means Δv = a · Δt is identical for every equal time interval Δt — i.e., velocity changes by equal amounts in equal intervals of time (Option A). Options B, C, and D describe zero acceleration (uniform velocity).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 25,
+    "grade": "Grade 12",
+    "unitKey": "G12_U2",
+    "topic": "Unit 2: Two-Dimensional Motion — Horizontal Projectile Motion",
+    "difficulty": "medium",
+    "prompt": "A barrel of height H is fully filled with water. A bullet shoots the barrel at height h above the ground and the water is projected at a horizontal speed of v as shown in the figure below. At what horizontal distance (x) does the spilled water strike the ground?",
+    "options": ["x = 2(H − h) / g", "x = v √g", "x = g / H", "x = v √(2h / g)"],
+    "correctAnswer": "D",
+    "explanation": "Treat each water parcel exiting the hole as a horizontal projectile launched from height h with initial vertical velocity v₀y = 0 and constant horizontal velocity vₓ = v:\nStep 1 (Time of flight): Vertical free fall through distance h gives h = (1/2) g t² ⇒ t = √(2h / g).\nStep 2 (Horizontal range): x = v · t = v √(2h / g).\n(Note: The barrel height H determines v via Torricelli's theorem v = √(2g(H − h)), but since v is already given explicitly as a symbol, the range is simply v √(2h / g).) Hence, Option D is correct.",
+    "diagramFile": "q25_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 26,
+    "grade": "Grade 11",
+    "unitKey": "G11_U3",
+    "topic": "Unit 4: Dynamics — Elastic vs. Inelastic Collisions",
+    "difficulty": "easy",
+    "prompt": "A collision between two particles is known as:",
+    "options": [
+      "Elastic if the total kinetic energy is not conserved but the total momentum is conserved.",
+      "Elastic if both the total kinetic energy and momentum are conserved.",
+      "Inelastic if the total kinetic energy is conserved but the total momentum is not conserved.",
+      "Inelastic if both the total kinetic energy and momentum are conserved."
+    ],
+    "correctAnswer": "B",
+    "explanation": "In any isolated collision (no net external impulse), total linear momentum is conserved:\n• Elastic collision: BOTH total linear momentum AND total kinetic energy are conserved (Option B).\n• Inelastic collision: Total linear momentum is conserved, but total kinetic energy is NOT conserved (some mechanical energy converts to heat, sound, or deformation). Thus, Option B is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 27,
+    "grade": "Grade 10",
+    "unitKey": "G10_U4_ES",
+    "topic": "Unit 4: Static and Current Electricity — Parallel-Plate Capacitor with Dielectric",
+    "difficulty": "hard",
+    "prompt": "A parallel-plate capacitor has square metallic plates each of area 100 cm² separated by 1 mm. The space between the plates is filled by a dielectric of dielectric constant k = 4. If the plates are connected to the terminals of a 12 V battery, how much charge is stored on the capacitor?",
+    "options": ["360 nC", "425 nC", "432 nC", "1.08 nC"],
+    "correctAnswer": "B",
+    "explanation": "Convert all given quantities to SI units:\n• Area A = 100 cm² = 100 × 10⁻⁴ m² = 1.0 × 10⁻² m².\n• Separation d = 1 mm = 1.0 × 10⁻³ m.\n• Dielectric constant k = 4, permittivity ε₀ = 8.85 × 10⁻¹² F/m, voltage V = 12 V.\nStep 1 (Capacitance): C = (k ε₀ A) / d = (4 × 8.85 × 10⁻¹² × 10⁻²) / 10⁻³ = 3.54 × 10⁻¹⁰ F = 0.354 nF.\nStep 2 (Stored charge): Q = C · V = 3.54 × 10⁻¹⁰ F × 12 V = 4.248 × 10⁻⁹ C ≈ 4.25 nC.\n[Numerical Audit Note: The exact SI result is 4.25 nC, whereas Option B (the source PDF key) prints 425 nC — off by a factor of 100 (either a missing decimal point in '4.25 nC', or the original question intended square plates of side length 100 cm = 1 m giving A = 1 m² and Q = 425 nC). Option B is the intended keyed choice.]",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 28,
+    "grade": "Grade 12",
+    "unitKey": "G12_U5",
+    "topic": "Unit 5: Basics of Electronics — p-n Junction Diode",
+    "difficulty": "easy",
+    "prompt": "When an n-type and p-type semiconductors form a junction, it will form a diode:",
+    "options": [
+      "That conducts significant current in both forward and reverse biasing.",
+      "That will have an ohmic type current-voltage characteristics.",
+      "Where a p-side is anode and the n-side is cathode at the junction.",
+      "That conducts current in the reverse biasing but not in the forward biasing."
+    ],
+    "correctAnswer": "C",
+    "explanation": "In a p-n junction semiconductor diode, the p-type region forms the positive terminal (anode) and the n-type region forms the negative terminal (cathode) (Option C). A diode is a non-ohmic device that conducts significant current only under forward bias (anode positive relative to cathode) and blocks current under reverse bias (disproving A, B, and D).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 29,
+    "grade": "Grade 12",
+    "unitKey": "G12_U2",
+    "topic": "Unit 2: Two-Dimensional Motion — Kepler's Second Law (Law of Equal Areas)",
+    "difficulty": "easy",
+    "prompt": "A certain planet revolving around the sun sweeps areas A₁ and A₂ at different positions during the time intervals of Δt₁ and Δt₂ respectively as shown in the figure below. Which one of the following correctly states Kepler's second law of planetary motion?",
+    "options": [
+      "If Δt₁ > Δt₂, then A₁ = A₂",
+      "If Δt₁ = Δt₂, then A₁ = A₂",
+      "If Δt₁ > Δt₂, then A₁ < A₂",
+      "If Δt₁ = 2Δt₂, then A₁ = (A₂)²"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Kepler's Second Law (Law of Equal Areas) states that the line joining a planet to the Sun sweeps out equal areas in equal intervals of time (i.e., areal velocity dA/dt = constant, a direct consequence of conservation of angular momentum). Therefore, if Δt₁ = Δt₂, then A₁ = A₂ (Option B).",
+    "diagramFile": "q29_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 30,
+    "grade": "Grade 9",
+    "unitKey": "G9_U2",
+    "topic": "Unit 2: Physical Quantities — Coplanar Vectors",
+    "difficulty": "easy",
+    "prompt": "Co-planar vectors are vectors which are:",
+    "options": [
+      "Lying in the same plane.",
+      "Perpendicular and lying in two parallel planes.",
+      "Parallel and lying in two parallel planes.",
+      "Lying in different planes."
+    ],
+    "correctAnswer": "A",
+    "explanation": "By definition, coplanar vectors are vectors that lie in the same two-dimensional plane (or are parallel to the same plane). Therefore, Option A is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 31,
+    "grade": "Grade 9",
+    "unitKey": "G9_U4",
+    "topic": "Unit 4: Force, Work, Energy and Power — Work Done Against Gravity vs. by Gravity",
+    "difficulty": "medium",
+    "prompt": "A packed books of mass 3 kg is lying on the surface of a 0.90 m high table. If you pick it up and place it on a bookshelf 2.0 m above the floor, the work done by you and by gravity, respectively, are:",
+    "options": [
+      "60 J and 60 J",
+      "33 J and −33 J [Note: printed '33 J and 33 J' in source PDF]",
+      "33 J and 33 J",
+      "60 J and −60 J"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Step 1: Find the vertical displacement Δh from the table to the bookshelf:\nΔh = h_f − h_i = 2.0 m − 0.90 m = 1.10 m upward.\nStep 2: Calculate work (using g = 10 m/s²):\n• Work done by you (upward lifting force parallel to displacement): W_you = +m g Δh = 3 × 10 × 1.10 = +33 J.\n• Work done by gravity (downward weight opposite to displacement): W_grav = −m g Δh = −33 J.\n[Print Typo Audit: On Page 10 of the source PDF, both Options B and C were printed identically as '33 J and 33 J' because the minus sign before '−33 J' was dropped in Option B. The physically exact pair is +33 J and −33 J, corresponding to the keyed Option B.]",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 32,
+    "grade": "Grade 9",
+    "unitKey": "G9_U1",
+    "topic": "Unit 1: Physics and Human Society — Physics and Technology",
+    "difficulty": "medium",
+    "prompt": "Which one of the following statements does NOT correctly explain the contribution of technology to the advancement of physics?",
+    "options": [
+      "The invention of space shuttles enabled experiments in space.",
+      "The development of light detectors enabled spectral analysis.",
+      "The invention of x-rays enabled proper medical imaging.",
+      "The development of x-rays enabled study of atomic structure."
+    ],
+    "correctAnswer": "C",
+    "explanation": "The question specifically asks which statement does NOT show technology advancing PHYSICS:\n• (A) Space shuttles (technology) → microgravity/space physics experiments (advances physics).\n• (B) Light detectors (technology) → spectral analysis (advances physics).\n• (D) X-ray technology → X-ray diffraction/crystallography to study atomic structure (advances physics).\n• (C) X-rays enabling medical imaging describes a contribution of physics/technology to MEDICINE, not to the advancement of physics itself (moreover, X-rays were a physics discovery applied to medicine). Therefore, Option C is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 33,
+    "grade": "Grade 9",
+    "unitKey": "G9_U3",
+    "topic": "Unit 3: Motion in a Straight Line — Distance vs. Displacement",
+    "difficulty": "easy",
+    "prompt": "For an athlete who runs on a track for a specified time interval, her distance and displacement can be different in that distance:",
+    "options": [
+      "Can be negative whereas displacement cannot be.",
+      "Is less than the magnitude of displacement.",
+      "Can be zero whereas the displacement cannot be.",
+      "Is greater than the magnitude of displacement."
+    ],
+    "correctAnswer": "D",
+    "explanation": "Distance is the total path length traveled (a non-negative scalar), whereas displacement is the straight-line vector from start to finish. Whenever an object changes direction (such as running along a curved track), distance ≥ |displacement|, so distance is strictly GREATER than the magnitude of displacement (Option D). Distance can never be negative (disproving A) and never less than |displacement| (disproving B and C).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 34,
+    "grade": "Grade 10",
+    "unitKey": "G10_U6",
+    "topic": "Unit 6: Electromagnetic Waves and Geometrical Optics — Hypermetropia",
+    "difficulty": "easy",
+    "prompt": "For a person with the vision defect known as hypermetropia:",
+    "options": [
+      "Close objects cannot be clearly seen, so the defect can be corrected by concave lenses.",
+      "Far objects cannot be clearly seen, so the defect can be corrected by convex lenses.",
+      "Far objects cannot be clearly seen, so the defect can be corrected by concave lenses.",
+      "Close objects cannot be clearly seen, so the defect can be corrected by convex lenses."
+    ],
+    "correctAnswer": "D",
+    "explanation": "Hypermetropia (farsightedness / long-sightedness) occurs when light from nearby objects focuses BEHIND the retina because the eyeball is too short or the eye lens is too weak. Consequently, close objects appear blurry while distant objects are clear. Adding a converging (convex) lens provides extra convergence to bring the image forward onto the retina. Thus, Option D is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 35,
+    "grade": "Grade 12",
+    "unitKey": "G12_U4",
+    "topic": "Unit 4: Electromagnetism — Magnetic Force Between Parallel Wires",
+    "difficulty": "medium",
+    "prompt": "Given two parallel conductors C₁ and C₂ carrying currents in the same direction as shown in the figure below. The force between the two conductors is attractive because the:",
+    "options": [
+      "Magnitude of the magnetic field produced by I₁ at C₂ is the same as that produced by I₂ at C₁.",
+      "Direction of the magnetic field produced by I₁ at C₂ is opposite to that produced by I₂ at C₁.",
+      "Magnitude of the magnetic field produced by I₁ at C₂ is different from that produced by I₂ at C₁.",
+      "Direction of the magnetic field produced by I₁ at C₂ is the same as that produced by I₂ at C₁."
+    ],
+    "correctAnswer": "B",
+    "explanation": "Apply the Right-Hand Rule to both parallel rightward currents:\n• Wire C₁ produces a magnetic field B₁ at the lower wire C₂ pointing INTO the page.\n• Wire C₂ produces a magnetic field B₂ at the upper wire C₁ pointing OUT OF the page.\nBecause B₁ at C₂ and B₂ at C₁ have OPPOSITE directions (Option B), applying F→ = I L→ × B→ yields an upward force on C₂ (toward C₁) and a downward force on C₁ (toward C₂), pulling the two conductors together attractively. Hence, Option B is correct.",
+    "diagramFile": "q35_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 36,
+    "grade": "Grade 12",
+    "unitKey": "G12_U4",
+    "topic": "Unit 4: Electromagnetism — Faraday's Law of Electromagnetic Induction",
+    "difficulty": "medium",
+    "prompt": "A square wire loop with a side length of 12 cm is placed in such a way that its area vector makes an angle of 60° with a magnetic field of 10 T. If the loop is slowly pulled out of the magnetic field in 6 s, how much electromotive force is induced in the loop during this time?",
+    "options": ["24 mV", "17.2 mV", "12 mV", "20.9 mV"],
+    "correctAnswer": "C",
+    "explanation": "Step 1 (Area of square loop): Side L = 12 cm = 0.12 m ⇒ A = L² = (0.12 m)² = 0.0144 m².\nStep 2 (Initial magnetic flux): Φᵢ = B · A · cos(θ) = (10 T)(0.0144 m²)(cos 60°) = 0.144 × 0.5 = 0.072 Wb.\nWhen pulled completely out of the field, Φ_f = 0, so |ΔΦ| = 0.072 Wb.\nStep 3 (Induced EMF via Faraday's Law, N = 1):\nε = |ΔΦ / Δt| = 0.072 Wb / 6 s = 0.012 V = 12 mV.\nTherefore, the correct answer is Option C (12 mV).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 37,
+    "grade": "Grade 12",
+    "unitKey": "G12_U3",
+    "topic": "Unit 3: Fluid Mechanics — Hydrostatic Pressure and Hydrostatic Paradox",
+    "difficulty": "easy",
+    "prompt": "Three different shapes of containers are filled with water at different levels and opened to the atmosphere as shown in the following figure. At which point does a student measure the highest pressure?",
+    "options": ["At point A", "At point B", "At point C", "At point D"],
+    "correctAnswer": "B",
+    "explanation": "The absolute pressure at depth h in an open static liquid of density ρ is given by:\nP = P_atm + ρ g h.\nHydrostatic pressure depends ONLY on the vertical depth h beneath the free liquid surface — NOT on the shape, cross-sectional area, or total volume of the container. Comparing the four points:\n• Point D is right at the top surface (h ≈ 0 → lowest pressure, ≈ P_atm).\n• Point B lies at the bottom of the TALLEST water column (h_B > h_C > h_A).\nHence, the highest pressure is measured at point B (Option B).",
+    "diagramFile": "q37_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 38,
+    "grade": "Grade 10",
+    "unitKey": "G10_U6",
+    "topic": "Unit 6: Electromagnetic Waves and Geometrical Optics — Principal Ray Rules for Thin Lenses",
+    "difficulty": "easy",
+    "prompt": "Lenses form images by refraction of light rays from the object such that the position, size, and nature of the image is determined from a point where the refracted rays or their extensions meet. After refraction from a lens, a light ray:",
+    "options": [
+      "Through the optical center will emerge parallel to the principal axis.",
+      "Through the principal focus will emerge parallel to the principal axis.",
+      "Parallel to the principal axis will emerge without any deviation.",
+      "Parallel to the principal axis will emerge through the optical center."
+    ],
+    "correctAnswer": "B",
+    "explanation": "Recall the three standard principal rays for thin lenses:\n1. A ray parallel to the principal axis refracts through (or appears to diverge from) the principal focus F.\n2. A ray passing through (or aimed toward) the principal focus F emerges PARALLEL to the principal axis (Option B).\n3. A ray passing through the optical center O emerges undeviated.\nTherefore, Option B is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 39,
+    "grade": "Grade 10",
+    "unitKey": "G10_U3",
+    "topic": "Unit 3: Elasticity and Static Equilibrium — Young's Modulus",
+    "difficulty": "medium",
+    "prompt": "The top end of a 6 m long and 3 × 10⁻⁶ m² cross-sectional area wire is attached to a ceiling, and the wire is suspended vertically downward. If a 120 kg mass is attached to the bottom end of the wire, and the wire's Young's modulus is 6 × 10¹⁰ N/m², what will be the change in length?",
+    "options": ["0.05 m", "0.04 m", "0.06 m", "0.02 m"],
+    "correctAnswer": "B",
+    "explanation": "Using Young's modulus Y = (F / A) / (ΔL / L₀), solve for the elongation ΔL:\nΔL = (F · L₀) / (A · Y).\nWith F = mg = 120 kg × 10 m/s² = 1200 N, L₀ = 6 m, A = 3 × 10⁻⁶ m², Y = 6 × 10¹⁰ N/m²:\nΔL = (1200 × 6) / (3 × 10⁻⁶ × 6 × 10¹⁰) = 7200 / (1.8 × 10⁵) = 0.04 m.\nTherefore, the wire stretches by 0.04 m (Option B).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 40,
+    "grade": "Grade 9",
+    "unitKey": "G9_U6",
+    "topic": "Unit 6: Mechanical Oscillation and Sound Wave — Speed of Sound in Air",
+    "difficulty": "easy",
+    "prompt": "The speed of sound in air at 0 °C is 331.0 m/s. What is the approximate speed of sound in air at 27 °C?",
+    "options": ["346.4 m/s", "358.0 m/s", "434.9 m/s", "331.0 m/s"],
+    "correctAnswer": "A",
+    "explanation": "The speed of sound in air increases with temperature according to:\nv(T) = v₀ √(1 + T / 273) = 331.0 × √(300 / 273) ≈ 331.0 × 1.0483 ≈ 347.0 m/s\n(or using the linear approximation v ≈ 331 + 0.6T = 331 + 16.2 = 347.2 m/s).\nAmong the given choices, 346.4 m/s (Option A) is the closest approximate value (all other choices differ by more than 10 m/s). Hence, Option A is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 41,
+    "grade": "Grade 9",
+    "unitKey": "G9_U7",
+    "topic": "Unit 7: Temperature and Thermometry — Thermal Expansion Coefficients",
+    "difficulty": "easy",
+    "prompt": "If the coefficients of thermal expansion of a material are designated by α for linear expansion, β for surface (area) expansion, and γ for volume expansion, these parameters are related as:",
+    "options": ["γ = 2α", "2β = 3γ", "3β = 2γ", "β = 3α"],
+    "correctAnswer": "C",
+    "explanation": "For an isotropic solid, the area and volume expansion coefficients relate to the linear coefficient α by:\nβ = 2α  and  γ = 3α.\nEliminating α: α = β / 2 = γ / 3 ⇒ 3β = 2γ.\nCheck: 3(2α) = 6α and 2(3α) = 6α. Therefore, Option C (3β = 2γ) is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 42,
+    "grade": "Grade 10",
+    "unitKey": "G10_U4_ES",
+    "topic": "Unit 4: Static and Current Electricity — Quantization of Electric Charge",
+    "difficulty": "easy",
+    "prompt": "The amount of electric charge on a particle or object is an integral multiple of the charge of an electron. This property indicates:",
+    "options": ["Charge creation.", "Charge induction.", "Charge quantization.", "Charge conservation."],
+    "correctAnswer": "C",
+    "explanation": "Electric charge exists only in discrete packets that are integer multiples of the elementary charge e = 1.6 × 10⁻¹⁹ C (written q = ±ne, where n ∈ ℤ). This fundamental property is known as the quantization of electric charge (Option C).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 43,
+    "grade": "Grade 12",
+    "unitKey": "G12_U1",
+    "topic": "Unit 1: Application of Physics in Other Fields — Ultrasound Imaging",
+    "difficulty": "easy",
+    "prompt": "Which of the following is true about anechoic images of tissues in ultrasound imaging? They appear on the screen as:",
+    "options": [
+      "Black because the tissues do not reflect any sound wave.",
+      "Light gray because the tissues do not reflect any sound wave.",
+      "Black because the tissues reflect intense sound waves.",
+      "Light gray because the tissues reflect intense sound waves."
+    ],
+    "correctAnswer": "A",
+    "explanation": "The prefix 'an-' means 'without' and 'echoic' refers to acoustic echoes. Anechoic regions (such as clear fluid-filled cysts, blood vessels, or the bladder) transmit ultrasound waves without reflecting echoes back to the transducer, so they appear completely BLACK on the ultrasound display. Strongly reflecting tissues (hyperechoic, e.g., bone) appear bright white. Hence, Option A is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 44,
+    "grade": "Grade 12",
+    "unitKey": "G12_U3",
+    "topic": "Unit 3: Fluid Mechanics — Equation of Continuity in Fluid Flow",
+    "difficulty": "easy",
+    "prompt": "A stream of water from a wide river enters a narrower and shallow gate of a lake. Which one of the following statements is true?",
+    "options": [
+      "The speed of the water decreases as it enters the gate of the lake.",
+      "The speed of the water increases as it enters the gate of the lake.",
+      "The density of the water entering the lake is higher than the water leaving the river.",
+      "The volume of the water entering the lake is higher than the water leaving the river."
+    ],
+    "correctAnswer": "B",
+    "explanation": "Water is nearly incompressible (constant density ρ, disproving C) and obeys the Equation of Continuity A₁ v₁ = A₂ v₂ (constant volume flow rate, disproving D). When the stream moves from a wide river into a narrower, shallower gate, the cross-sectional area A decreases sharply; therefore, the water speed v must INCREASE proportionally (Option B).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 45,
+    "grade": "Grade 10",
+    "unitKey": "G10_U6",
+    "topic": "Unit 6: Electromagnetic Waves and Geometrical Optics — Snell's Law",
+    "difficulty": "medium",
+    "prompt": "A light ray passes from a layer of benzene of refractive index (n = 1.50) to water of refractive index (n = 1.33). If the angle of incidence is 37°, what will be the angle of refraction?",
+    "options": ["sin⁻¹(0.90)", "sin⁻¹(0.80)", "sin⁻¹(0.53)", "sin⁻¹(0.68)"],
+    "correctAnswer": "D",
+    "explanation": "Apply Snell's Law of Refraction: n₁ sin(θ₁) = n₂ sin(θ₂).\nGiven n₁ = 1.50 (benzene), n₂ = 1.33 (water), θ₁ = 37° (with sin 37° ≈ 0.6018 ≈ 0.60):\nsin(θ₂) = (n₁ / n₂) · sin(37°) = (1.50 / 1.33) × 0.6018 ≈ 0.6787 ≈ 0.68.\nTherefore, θ₂ = sin⁻¹(0.68) (Option D). Notice that passing into an optically less dense medium bends the ray away from the normal (sin θ₂ > sin 37°).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 46,
+    "grade": "Grade 9",
+    "unitKey": "G9_U3",
+    "topic": "Unit 3: Motion in a Straight Line — Equations of Uniformly Accelerated Motion",
+    "difficulty": "easy",
+    "prompt": "Consider a car performing a motion with constant acceleration (a) starting from position x₀ at time t = 0 with initial velocity v₀. If v and x stand for velocity and position at time t, which one of the following equations correctly governs the motion of the car?",
+    "options": [
+      "x = −x₀ + 2(v + v₀) / t",
+      "x = x₀ + ((v + v₀) / 2) t",
+      "x = x₀ + (v² + v₀²) / (2a)",
+      "x − x₀ + ((v − v₀) / 2) t"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Under constant acceleration, the average velocity over time interval [0, t] is the arithmetic mean of the initial and final velocities: v_avg = (v + v₀) / 2.\nSince displacement Δx = x − x₀ = v_avg · t, we obtain:\nx = x₀ + ((v + v₀) / 2) t (Option B).\n(Note: Option C has a plus sign instead of minus in v² − v₀², Option A has wrong dimensions, and Option D lacks an equals sign and uses v − v₀.)",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 47,
+    "grade": "Grade 9",
+    "unitKey": "G9_U2",
+    "topic": "Unit 2: Physical Quantities — Graphical Representation of Vectors",
+    "difficulty": "easy",
+    "prompt": "If an arrow is drawn to a scale to describe a given vector, then its:",
+    "options": [
+      "Length corresponds to the vector magnitude.",
+      "Tail stands for the terminal point of the vector.",
+      "Length corresponds to the vector direction.",
+      "Head represents the initial point of the vector."
+    ],
+    "correctAnswer": "A",
+    "explanation": "When representing a vector geometrically as a scaled arrow:\n• The LENGTH of the arrow is proportional to the vector's MAGNITUDE (Option A).\n• The orientation/arrowhead indicates its DIRECTION.\n• The TAIL is the initial (starting) point and the HEAD is the terminal (ending) point (disproving B, C, D).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 48,
+    "grade": "Grade 9",
+    "unitKey": "G9_U5",
+    "topic": "Unit 5: Simple Machines — The Six Classical Simple Machines",
+    "difficulty": "easy",
+    "prompt": "From the given lists of machines, which one contains only simple machines?",
+    "options": [
+      "Gas-cylinder, Wedge, Screw, Lever",
+      "Compound pulley, Wheel and axle, Seat belt, Inclined plane",
+      "Washing machine, Car engine, Wedge, Lever",
+      "Inclined plane, Screw, Wheel and axle, Wedge"
+    ],
+    "correctAnswer": "D",
+    "explanation": "The six classical simple machines are: Lever, Wheel and Axle, Pulley, Inclined Plane, Wedge, and Screw. Only Option D lists exclusively simple machines (Inclined plane, Screw, Wheel and axle, Wedge). Options A, B, and C include non-simple/complex items (gas-cylinder, seat belt, washing machine, car engine).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 49,
+    "grade": "Grade 9",
+    "unitKey": "G9_U6",
+    "topic": "Unit 6: Mechanical Oscillation and Sound Wave — Wave Speed Relation",
+    "difficulty": "easy",
+    "prompt": "A traveling wave has a speed v, wavelength λ, period T, and frequency f. Which equation correctly states the wave equation?",
+    "options": ["v = λ T", "f = 1 / (λ v)", "v = λ f", "T = 1 / (λ f)"],
+    "correctAnswer": "C",
+    "explanation": "In one period T, a wave travels a distance equal to one wavelength λ, so v = λ / T. Since frequency f = 1 / T, substituting gives the universal wave speed equation:\nv = λ f (Option C).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 50,
+    "grade": "Grade 11",
+    "unitKey": "G11_U5",
+    "topic": "Unit 5: Heat Conduction and Calorimetry — Latent Heat of Fusion",
+    "difficulty": "hard",
+    "prompt": "A 200 g piece of ice at 0 °C is placed in a certain amount of water at 20 °C. This system is in a container of negligible heat capacity and is insulated from its surroundings. How much should be the minimum mass of water to melt all the ice at 0 °C temperature? (The latent heat of fusion of ice is L_f = 3.33 × 10⁵ J/kg)",
+    "options": ["666 g", "200 g", "400 g", "793 g"],
+    "correctAnswer": "D",
+    "explanation": "For the MINIMUM mass of 20 °C water needed to just melt all the ice, the final equilibrium temperature of the mixture is T_f = 0 °C.\nStep 1 (Heat absorbed by melting ice): m_ice = 200 g = 0.200 kg.\nQ_gain = m_ice · L_f = 0.200 kg × 3.33 × 10⁵ J/kg = 66,600 J.\nStep 2 (Heat lost by water cooling from 20 °C to 0 °C, with c_w = 4200 J/(kg·°C)):\nQ_loss = m_w · c_w · ΔT = m_w × 4200 × (20 − 0) = 84,000 · m_w.\nStep 3 (Energy conservation Q_loss = Q_gain):\nm_w = 66,600 / 84,000 = 0.7929 kg ≈ 793 g.\nTherefore, the correct answer is Option D (793 g).",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 51,
+    "grade": "Grade 11",
+    "unitKey": "G11_U4",
+    "topic": "Unit 4: Dynamics — Conservative vs. Non-Conservative Forces",
+    "difficulty": "easy",
+    "prompt": "Conservative force differs from the nonconservative one in that, the work done by:",
+    "options": [
+      "Conservative force along a closed path is non-zero unlike that by non-conservative force.",
+      "Conservative force is path independent unlike that by non-conservative one.",
+      "Non-conservative force is path independent unlike that by the conservative one.",
+      "Non-conservative force along a closed path is zero unlike that by non-conservative force."
+    ],
+    "correctAnswer": "B",
+    "explanation": "A conservative force (e.g., gravity or ideal spring force) has two equivalent defining properties:\n1. The work done between any two points is PATH-INDEPENDENT (depends only on initial and final positions).\n2. The net work done around any closed loop is ZERO.\nBy contrast, work done by a non-conservative force (e.g., friction) depends on the path length taken and is non-zero around a closed path. Therefore, Option B is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 52,
+    "grade": "Grade 10",
+    "unitKey": "G10_U2",
+    "topic": "Unit 2: Uniformly Accelerated Motion — Multi-Stage 1D Kinematics",
+    "difficulty": "hard",
+    "prompt": "Starting from rest, a car accelerates uniformly for 400 m, then continues for 600 m with constant velocity. It then decelerates uniformly with 1 m/s² until it stops after traveling for 200 m. What is the average velocity for the total trip?",
+    "options": ["20.0 m/s", "6.5 m/s", "13.3 m/s", "10.0 m/s"],
+    "correctAnswer": "C",
+    "explanation": "Work backward from Stage 3 (deceleration) to find the cruising speed v:\n• Stage 3 (Deceleration to rest, a₃ = −1 m/s², s₃ = 200 m):\n  v_f² = v² + 2 a₃ s₃ = 0 = v² − 2(1)(200) ⇒ v² = 400 ⇒ v = 20 m/s.\n  Time t₃ = (0 − 20) / (−1) = 20 s.\n• Stage 2 (Constant velocity v = 20 m/s over s₂ = 600 m):\n  Time t₂ = s₂ / v = 600 / 20 = 30 s.\n• Stage 1 (Uniform acceleration from 0 to 20 m/s over s₁ = 400 m):\n  Average speed v_avg1 = (0 + 20) / 2 = 10 m/s ⇒ Time t₁ = 400 / 10 = 40 s.\n• Overall Average Velocity:\n  Total displacement S = 400 + 600 + 200 = 1200 m; Total time T = 40 + 30 + 20 = 90 s.\n  v_avg = 1200 m / 90 s = 13.33 m/s ≈ 13.3 m/s (Option C).",
+    "diagramFile": null,
+    "explanationDiagramFile": "q52_expl.png"
+  },
+  {
+    "questionNumber": 53,
+    "grade": "Grade 10",
+    "unitKey": "G10_U1",
+    "topic": "Unit 1: Vector Quantities — 2D Vector Addition by Components",
+    "difficulty": "medium",
+    "prompt": "If a student walks 100 m due 37° North of East and then 120 m towards South, what is the displacement moved by the student?",
+    "options": [
+      "220 m 53° North of East",
+      "100 m 53° North of East",
+      "220 m 37° South of East",
+      "100 m 37° South of East"
+    ],
+    "correctAnswer": "D",
+    "explanation": "Resolve each displacement into East (+x) and North (+y) components (using cos 37° = 0.8, sin 37° = 0.6):\n• Leg 1 (100 m at 37° N of E): d₁ₓ = 100 cos(37°) = +80 m (East); d₁ᵧ = 100 sin(37°) = +60 m (North).\n• Leg 2 (120 m South): d₂ₓ = 0; d₂ᵧ = −120 m.\nSum the components:\n• Rₓ = 80 + 0 = +80 m (East).\n• Rᵧ = 60 − 120 = −60 m (60 m South).\nMagnitude: R = √(80² + (−60)²) = √(6400 + 3600) = √10000 = 100 m.\nDirection: tan(θ) = |Rᵧ| / Rₓ = 60 / 80 = 3/4 ⇒ θ = 37° South of East.\nHence, Option D (100 m 37° South of East) is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": "q53_expl.png"
+  },
+  {
+    "questionNumber": 54,
+    "grade": "Grade 9",
+    "unitKey": "G9_U5",
+    "topic": "Unit 5: Simple Machines — Block-and-Tackle Pulley Systems",
+    "difficulty": "easy",
+    "prompt": "A compound pulley system consisting of two movable and two fixed pulleys is used to lift a 400 N object as shown in the figure below. If the frictional force between the pulleys and the rope is negligible, what is the mechanical advantage of the pulley system?",
+    "options": ["4", "2", "5", "1"],
+    "correctAnswer": "A",
+    "explanation": "For an ideal (frictionless) block-and-tackle pulley system, the mechanical advantage (MA = IMA) equals the number of rope segments directly supporting the movable pulley block (excluding the free downward effort end).\nCounting in the figure: the movable lower block of 2 pulleys is supported by 4 upward tension strands (2 × 2 = 4), so 4T = 400 N ⇒ Effort T = 100 N and MA = Load / Effort = 400 N / 100 N = 4.\nTherefore, Option A (4) is correct.",
+    "diagramFile": "q54_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 55,
+    "grade": "Grade 12",
+    "unitKey": "G12_U3",
+    "topic": "Unit 3: Fluid Mechanics — Archimedes' Principle and Buoyant Force",
+    "difficulty": "easy",
+    "prompt": "The upward force that an object immersed in a fluid experiences is known as:",
+    "options": ["Weight of the object.", "Turbulent force.", "Buoyant force.", "Force of the fluid."],
+    "correctAnswer": "C",
+    "explanation": "Any object partially or wholly submerged in a fluid experiences a net upward force caused by the higher fluid pressure on its bottom surface than on its top surface. This upward force is called the buoyant force (equal in magnitude to the weight of the displaced fluid by Archimedes' Principle). Thus, Option C is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 56,
+    "grade": "Grade 10",
+    "unitKey": "G10_U5",
+    "topic": "Unit 5: Magnetism — Magnetic Field Lines and Magnetic Poles",
+    "difficulty": "medium",
+    "prompt": "Consider the magnetic field lines between two bar magnets are partially drawn as shown in the figure below. The two poles of the magnets indicated by R and L respectively are:",
+    "options": [
+      "North and South poles.",
+      "North and North poles.",
+      "South and North poles.",
+      "South and South poles."
+    ],
+    "correctAnswer": "C",
+    "explanation": "Step 1: Outside a bar magnet, magnetic field lines ALWAYS emerge from a North (N) pole and enter a South (S) pole.\nStep 2: In the diagram, all arrows point from pole L (left) toward pole R (right). Therefore:\n• Pole L = North (N) pole.\n• Pole R = South (S) pole.\nStep 3 (Read the requested order carefully!): The question asks for the poles indicated by 'R and L RESPECTIVELY'.\nIn the order (R, L), this is South and North poles — Option C!\n[Key Audit: The source PDF key lists Option A ('North and South poles'), which corresponds to (L, R) instead of the requested (R, L) order.]",
+    "diagramFile": "q56_orig.png",
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 57,
+    "grade": "Grade 11",
+    "unitKey": "G11_U5",
+    "topic": "Unit 5: Heat Conduction and Calorimetry — Heat, Internal Energy, and Temperature",
+    "difficulty": "easy",
+    "prompt": "Which one of the following statements describes heat?",
+    "options": [
+      "It is the form of energy that transfers when two objects of different temperatures are brought in thermal contact.",
+      "It is the form of energy which is stored in an object and increases when the object's temperature increases.",
+      "It is a property of a physical system which is related to the average kinetic energy of the particles of the system.",
+      "It is a form of energy that transfers between two systems by doing work in the process to achieve mechanical equilibrium."
+    ],
+    "correctAnswer": "A",
+    "explanation": "In thermodynamics, heat (Q) is energy IN TRANSIT transferred spontaneously between two bodies solely due to a temperature difference when they are in thermal contact (Option A). By contrast, Option B describes internal (thermal) energy stored in an object, Option C describes temperature, and Option D describes mechanical work. Thus, Option A is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 58,
+    "grade": "Grade 11",
+    "unitKey": "G11_U5",
+    "topic": "Unit 5: Heat Conduction and Calorimetry — Measurement of Specific Heat Capacity",
+    "difficulty": "easy",
+    "prompt": "To determine the specific heat capacity of a solid, we can use a method called:",
+    "options": [
+      "Mixture method with heat energy supplied to the solid for a known time by an electrical heater of known power.",
+      "Electrical method with the heat energy supplied for a known time by an electrical heater of known power.",
+      "Electrical method with heat energy supplied to the solid by mixing hot water and solid in a calorimeter.",
+      "Mixture method with the heat energy supplied to the solid for unknown time by an electrical heater of known power."
+    ],
+    "correctAnswer": "B",
+    "explanation": "Two standard laboratory methods measure specific heat capacity c:\n1. Electrical method: An immersion/cartridge heater of known power P supplies energy Q = P · t = V I t for a known time t to a solid block of mass m, giving c = (P t) / (m ΔT) (Option B).\n2. Method of mixtures: A heated solid is dropped into cool water in a calorimeter.\nOptions A, C, and D incorrectly scramble the names and procedures of the two methods. Thus, Option B is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 59,
+    "grade": "Grade 12",
+    "unitKey": "G12_U2",
+    "topic": "Unit 2: Two-Dimensional Motion — Uniform Circular Motion",
+    "difficulty": "hard",
+    "prompt": "Which one of the following statements correctly describes a uniform circular motion of a particle in a horizontal plane? Its:",
+    "options": [
+      "Centripetal acceleration is a non-zero constant.",
+      "Tangential velocity is a non-zero constant.",
+      "Angular velocity is a non-zero constant.",
+      "Tangential acceleration is a non-zero constant."
+    ],
+    "correctAnswer": "C",
+    "explanation": "Carefully distinguish constant MAGNITUDE from constant VECTOR:\n• (A) Centripetal acceleration a_c→ has constant magnitude v²/r, but its direction constantly rotates to point toward the center — so it is NOT a constant vector.\n• (B) Tangential velocity v→ has constant speed, but its direction continuously changes around the circle — NOT a constant vector.\n• (C) Angular velocity ω→ has constant magnitude (ω = v/r ≠ 0) AND constant direction along the fixed vertical axis perpendicular to the horizontal plane — so it IS a non-zero constant vector!\n• (D) Tangential acceleration is zero (a_t = 0) in uniform circular motion.\nTherefore, Option C is correct.",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  },
+  {
+    "questionNumber": 60,
+    "grade": "Grade 10",
+    "unitKey": "G10_U6",
+    "topic": "Unit 6: Electromagnetic Waves and Geometrical Optics — Principal Ray Rules for Thin Lenses",
+    "difficulty": "easy",
+    "prompt": "Lenses form images by refraction of light rays from the object such that the position, size, and nature of the image is determined from a point where the refracted rays or their extensions meet. After refraction from a lens, a light ray:",
+    "options": [
+      "Through the optical center will emerge parallel to the principal axis.",
+      "Through the principal focus will emerge parallel to the principal axis.",
+      "Parallel to the principal axis will emerge without any deviation.",
+      "Parallel to the principal axis will emerge through the optical center."
+    ],
+    "correctAnswer": "B",
+    "explanation": "By the principle of reversibility of light rays, a ray passing through (or directed toward) the principal focus of a thin lens emerges parallel to the principal axis after refraction (Option B).\n[Source Exam Note: Question 60 is printed verbatim as a duplicate of Question 38 in the source PDF.]",
+    "diagramFile": null,
+    "explanationDiagramFile": null
+  }
+]
