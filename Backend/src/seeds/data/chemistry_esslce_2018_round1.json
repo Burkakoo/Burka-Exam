@@ -1,0 +1,1031 @@
+[
+  {
+    "questionNumber": 1,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "easy",
+    "prompt": "The masses of different substances, liberated or deposited by the same amount of electricity, are proportional to their equivalent masses. This statement is",
+    "options": [
+      { "label": "A", "text": "Faraday's first law of electrolysis" },
+      { "label": "B", "text": "the law of definite proportion" },
+      { "label": "C", "text": "Faraday's second law of electrolysis" },
+      { "label": "D", "text": "the law of multiple proportion" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Faraday's Second Law of Electrolysis states that when the same quantity of electric charge passes through different electrolytes connected in series, the masses of substances liberated or deposited at the electrodes are directly proportional to their chemical equivalent masses (m₁/E₁ = m₂/E₂). (Faraday's first law relates mass deposited to total charge Q = It.)"
+  },
+  {
+    "questionNumber": 2,
+    "grade": "Grade 11",
+    "unit": 1,
+    "chapterOrder": 1,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "An unknown element has the following electronic configuration: 1s² 2s² 2p⁶ 3s² 3p³. To which period and group do this element belongs in the periodic table, respectively?",
+    "options": [
+      { "label": "A", "text": "3 and VA" },
+      { "label": "B", "text": "5 and IIIA" },
+      { "label": "C", "text": "3 and IIIA" },
+      { "label": "D", "text": "4 and IIA" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The highest principal quantum number is n = 3, placing the element in Period 3. The outer valence shell (3s² 3p³) contains 2 + 3 = 5 valence electrons in a p-block subshell, placing it in Group VA (IUPAC Group 15) — Phosphorus (Z = 15)."
+  },
+  {
+    "questionNumber": 3,
+    "grade": "Grade 9",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "Which of the following reaction represents the chemical equation for the reaction that takes place between aluminum metal and solution of hydrochloric acid?",
+    "options": [
+      { "label": "A", "text": "2AlCl₃(aq) + 3H₂(g) → 2Al(s) + 6HCl(aq)" },
+      { "label": "B", "text": "2Al(s) + 6HCl(aq) → 2AlCl₃(aq) + 3H₂(g)" },
+      { "label": "C", "text": "2Al + 6HCl(aq) → 2AlCl₃(aq)" },
+      { "label": "D", "text": "Al + HCl → AlCl₃" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Active metals like aluminum undergo single displacement with hydrochloric acid to produce a soluble chloride salt (AlCl₃) and hydrogen gas (H₂). Balancing atoms on both sides gives: 2Al(s) + 6HCl(aq) → 2AlCl₃(aq) + 3H₂(g). Option A reverses the reaction; C and D omit H₂."
+  },
+  {
+    "questionNumber": 4,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "medium",
+    "prompt": "A cell containing AlCl₃ as an electrolyte, is placed in series with another cell containing AgNO₃ as an electrolyte. What mass of Ag is deposited, when 18 g of Al is deposited at the cathode electrode? (M_Ag = 108 g/mol and M_Al = 27 g/mol)",
+    "options": [
+      { "label": "A", "text": "36 g" },
+      { "label": "B", "text": "24 g" },
+      { "label": "C", "text": "216 g" },
+      { "label": "D", "text": "72 g" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "By Faraday's Second Law: m(Al)/E(Al) = m(Ag)/E(Ag). Equivalent mass of Al³⁺ = 27 / 3 = 9 g/eq. Equivalent mass of Ag⁺ = 108 / 1 = 108 g/eq. Thus, 18 / 9 = m(Ag) / 108 ⇒ 2 = m(Ag) / 108 ⇒ m(Ag) = 2 × 108 = 216 g."
+  },
+  {
+    "questionNumber": 5,
+    "grade": "Grade 12",
+    "unit": 5,
+    "chapterOrder": 5,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "easy",
+    "prompt": "Nitric acid is a colorless fuming liquid with a boiling point of 83°C. However, it turns yellow as it stays for long time. Which of the following accounts for the observed property of nitric acid?",
+    "options": [
+      { "label": "A", "text": "NO₃⁻" },
+      { "label": "B", "text": "NO₂" },
+      { "label": "C", "text": "NO₂⁻" },
+      { "label": "D", "text": "NO" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Concentrated HNO₃ slowly decomposes upon exposure to light or heat: 4HNO₃ → 4NO₂ + O₂ + 2H₂O. Dissolved reddish-brown nitrogen dioxide (NO₂) gas imparts the characteristic yellow-brown tint to aged nitric acid."
+  },
+  {
+    "questionNumber": 6,
+    "grade": "Grade 9",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "Which of the following tells the exact number of atoms of different elements present in a molecule?",
+    "options": [
+      { "label": "A", "text": "Molecular mass" },
+      { "label": "B", "text": "Empirical formula" },
+      { "label": "C", "text": "Formula mass" },
+      { "label": "D", "text": "Molecular formula" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "A molecular formula specifies the exact actual count of atoms of each element in one discrete molecule (e.g., C₆H₁₂O₆), whereas an empirical formula gives only the simplest whole-number ratio (CH₂O)."
+  },
+  {
+    "questionNumber": 7,
+    "grade": "Grade 12",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "medium",
+    "prompt": "What is the concentration of hydrogen ion in a solution of 0.1 M nicotinic acid, HC₆H₄NO₂ at 25°C? (Kₐ = 1.4 × 10⁻⁵)",
+    "options": [
+      { "label": "A", "text": "1.2 × 10⁻⁵ M" },
+      { "label": "B", "text": "1.2 × 10⁻³ M" },
+      { "label": "C", "text": "1.4 × 10⁻⁵ M" },
+      { "label": "D", "text": "1.4 × 10⁻⁶ M" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "For a weak monoprotic acid with C/Kₐ > 1000, [H⁺] ≈ √(Kₐ · C) = √((1.4 × 10⁻⁵)(0.1)) = √(1.4 × 10⁻⁶) ≈ 1.183 × 10⁻³ M ≈ 1.2 × 10⁻³ M."
+  },
+  {
+    "questionNumber": 8,
+    "grade": "Grade 9",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "Chlorine has two naturally occurring isotopes. In a sample of chlorine, 25% of the atoms are Cl-37 and 75% of the atoms are Cl-35. What is the average atomic mass of chlorine?",
+    "options": [
+      { "label": "A", "text": "26.25" },
+      { "label": "B", "text": "25.75" },
+      { "label": "C", "text": "35.5" },
+      { "label": "D", "text": "36.0" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Average atomic mass = Σ(fractional abundance × isotopic mass) = (0.75 × 35) + (0.25 × 37) = 26.25 + 9.25 = 35.5 amu."
+  },
+  {
+    "questionNumber": 9,
+    "grade": "Grade 10",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "hard",
+    "prompt": "A student performs an experiment to distinguish different oxides by doing the following experiment. He/she put 100 mL KI solution in to four different test tubes. He/she acidified each of these solutions with 10 drops of dilute H₂SO₄ solution. He/she added a spatula full of CaO in the first, Al₂O₃ in the second, Na₂O₂ in the third and P₄O₁₀ in the fourth test tubes. Finally, he/she added 10 mL starch solution to each of the four test tubes. In which test tube will he/she observe a color change? In the test tube that contains",
+    "options": [
+      { "label": "A", "text": "Test tube 2" },
+      { "label": "B", "text": "Test tube 1" },
+      { "label": "C", "text": "Test tube 3" },
+      { "label": "D", "text": "Test tube 4" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "In Test tube 3, sodium peroxide (Na₂O₂) reacts with dilute H₂SO₄ to form H₂O₂, a strong oxidizing agent that oxidizes I⁻ ions from KI into free molecular iodine (I₂). Free I₂ forms an intense blue-black complex with starch. By contrast, CaO (basic), Al₂O₃ (amphoteric), and P₄O₁₀ (acidic) do not oxidize I⁻. [Editorial Note: Al₂O₃ is accurately classified as amphoteric rather than basic.]"
+  },
+  {
+    "questionNumber": 10,
+    "grade": "Grade 10",
+    "unit": 1,
+    "chapterOrder": 1,
+    "domain": "Organic Chemistry & Polymers",
+    "difficulty": "easy",
+    "prompt": "Combustion of acetylene at about 3000°C with oxygen produces an intense hot flame. In which group of hydrocarbons is this compound classified?",
+    "options": [
+      { "label": "A", "text": "Alkanes" },
+      { "label": "B", "text": "Aromatics" },
+      { "label": "C", "text": "Alkenes" },
+      { "label": "D", "text": "Alkynes" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Acetylene (IUPAC name: ethyne, H–C≡C–H) contains a carbon–carbon triple bond (general formula CₙH₂ₙ₋₂), placing it in the Alkyne family. Its oxy-acetylene flame (~3000°C) is widely used in welding and cutting metals."
+  },
+  {
+    "questionNumber": 11,
+    "grade": "Grade 11",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "Phosphorus pentafluoride, PF₅ is one example of exception to the octet rule. Why does PF₅ is considered to be exceptional to the octet rule? This is because the",
+    "options": [
+      { "label": "A", "text": "central atom has more than eight valence electrons." },
+      { "label": "B", "text": "atoms attached to P have more than eight valence electrons." },
+      { "label": "C", "text": "central atom has less than eight valence electrons." },
+      { "label": "D", "text": "central atom has eight valence electrons." }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Phosphorus (Period 3) can expand its valence shell beyond an octet. In PF₅, central P forms five single covalent bonds with F atoms, surrounding P with 10 valence electrons (an expanded octet, trigonal bipyramidal geometry)."
+  },
+  {
+    "questionNumber": 12,
+    "grade": "Grade 12",
+    "unit": 5,
+    "chapterOrder": 5,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "easy",
+    "prompt": "Which of the above does NOT contribute to global warming?",
+    "options": [
+      { "label": "A", "text": "B" },
+      { "label": "B", "text": "A" },
+      { "label": "C", "text": "D" },
+      { "label": "D", "text": "C" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Vehicles (A) and factories (D) burn fossil fuels emitting CO₂, and ruminant livestock (B) emit potent methane (CH₄) and CO₂. Trees/plants (C) act as carbon sinks by absorbing atmospheric CO₂ during photosynthesis, mitigating global warming. (Note: panel C corresponds to Option D.)",
+    "diagramFile": "q12_orig.png"
+  },
+  {
+    "questionNumber": 13,
+    "grade": "Grade 10",
+    "unit": 3,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "easy",
+    "prompt": "You are supposed to test the conductivity of the substances using a conductivity apparatus. Which of the following aqueous solutions does NOT cause the bulb to glow when the switch turns on?",
+    "options": [
+      { "label": "A", "text": "Sodium hydroxide solution" },
+      { "label": "B", "text": "Copper sulphate solution" },
+      { "label": "C", "text": "Table salt solution" },
+      { "label": "D", "text": "Sugar solution" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Electrical conduction in aqueous solutions requires mobile ions. NaOH, CuSO₄, and NaCl (table salt) are strong ionic electrolytes that dissociate completely into ions. Sugar (sucrose, C₁₂H₂₂O₁₁) is a molecular covalent compound that dissolves without ionizing (non-electrolyte), so the bulb does not light.",
+    "diagramFile": "q13_orig.png"
+  },
+  {
+    "questionNumber": 14,
+    "grade": "Grade 10",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "medium",
+    "prompt": "Copper metal reacts with sulfuric acid to produce copper sulphate, sulfur dioxide and water. Which of the following is the coefficient of H₂SO₄ after balancing this chemical reaction?",
+    "options": [
+      { "label": "A", "text": "6" },
+      { "label": "B", "text": "1" },
+      { "label": "C", "text": "2" },
+      { "label": "D", "text": "3" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Balanced redox equation: Cu(s) + 2H₂SO₄(conc.) → CuSO₄(aq) + SO₂(g) + 2H₂O(l). Check atom balance: 1 Cu, 4 H, 2 S, 8 O on both sides. Thus, the stoichiometric coefficient of H₂SO₄ is 2."
+  },
+  {
+    "questionNumber": 15,
+    "grade": "Grade 11",
+    "unit": 1,
+    "chapterOrder": 1,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "medium",
+    "prompt": "What is the amount of energy emitted when an electron moves from the n = 4 to n = 2 energy level? (R_H = 2.18 × 10⁻¹⁸ J)",
+    "options": [
+      { "label": "A", "text": "−6.54 × 10⁻¹⁸ J" },
+      { "label": "B", "text": "−4.09 × 10⁻¹⁹ J" },
+      { "label": "C", "text": "4.09 × 10⁻¹⁹ J" },
+      { "label": "D", "text": "6.54 × 10⁻¹⁸ J" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "For an emission transition from nᵢ = 4 to n_f = 2 (Balmer series): E_photon = R_H (1/n_f² − 1/nᵢ²) = 2.18 × 10⁻¹⁸ × (1/4 − 1/16) = 2.18 × 10⁻¹⁸ × (3/16) = 4.0875 × 10⁻¹⁹ J ≈ 4.09 × 10⁻¹⁹ J. [Sign Convention Note: Because the question asks for the 'amount of energy emitted' (photon magnitude), the official key is C (+4.09 × 10⁻¹⁹ J); note that the atom's energy change ΔE_atom = E_f − E_i is −4.09 × 10⁻¹⁹ J.]"
+  },
+  {
+    "questionNumber": 16,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "easy",
+    "prompt": "Consider the following diagram used for the electrolytic refining of copper. What is the name of species indicated by letter 'C'?",
+    "options": [
+      { "label": "A", "text": "Copper sulphate solution" },
+      { "label": "B", "text": "Strip of pure copper" },
+      { "label": "C", "text": "Cathode mud" },
+      { "label": "D", "text": "Anode mud" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "In electrolytic copper refining, impure blister copper is the anode (+). As Cu oxidizes into Cu²⁺(aq) and plates onto the pure cathode (−), less reactive noble metal impurities (Ag, Au, Pt) do not oxidize and sink directly beneath the anode as valuable sludge called Anode mud (labeled 'C'). (A = CuSO₄ solution; B = pure copper strip.)",
+    "diagramFile": "q16_orig.png"
+  },
+  {
+    "questionNumber": 17,
+    "grade": "Grade 12",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "easy",
+    "prompt": "Consider the following equilibrium reaction of a certain weak acid, RCOOH:\nRCOOH(aq) + H₂O(l) ⇌ RCOO⁻(aq) + H₃O⁺(aq)\nWhich of the following is the CORRECT expression of the percent ionization of RCOOH?",
+    "options": [
+      { "label": "A", "text": "(Equilibrium concentration of H₃O⁺ / Initial concentration of the acid) × 100" },
+      { "label": "B", "text": "(Initial concentration of the acid / Equilibrium concentration of the acid) × 100" },
+      { "label": "C", "text": "(Initial concentration of RCOO⁻ / Initial concentration of the acid) × 100" },
+      { "label": "D", "text": "(Equilibrium concentration of the acid / Initial concentration of the acid) × 100" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Percent ionization measures the fraction of initial weak-acid molecules that ionize at equilibrium: % ionization = ([H₃O⁺]_eq / [RCOOH]_initial) × 100 = ([RCOO⁻]_eq / [RCOOH]_initial) × 100."
+  },
+  {
+    "questionNumber": 18,
+    "grade": "Grade 11",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "easy",
+    "prompt": "Consider the reaction given below:\nAB₂C + C → AB₂ + C₂\nWhich of the following successful collisions are effective in the formation of the products?",
+    "options": [
+      { "label": "A", "text": "The collision that results in the A and C atoms are directly facing each other." },
+      { "label": "B", "text": "The collision that results in the C atoms are directly facing each other." },
+      { "label": "C", "text": "The collision that results in the B and C atoms are directly facing each other." },
+      { "label": "D", "text": "The collision that results in the A and B atoms are directly facing each other." }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Collision theory requires both sufficient kinetic energy (≥ Eₐ) and proper molecular orientation. Because the product contains a newly formed C–C bond (C₂), the attacking free C atom must collide directly with the C atom of AB₂C."
+  },
+  {
+    "questionNumber": 19,
+    "grade": "Grade 12",
+    "unit": 1,
+    "chapterOrder": 2,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "At 0°C and 1.0 atm, the solubility of O₂ gas in water is 48.4 mole per liter. What is the molar solubility of O₂ in a saturated water solution at a partial pressure of 0.20 atm?",
+    "options": [
+      { "label": "A", "text": "1.20 × 10⁻³ M" },
+      { "label": "B", "text": "9.68 M" },
+      { "label": "C", "text": "4.10 × 10⁻³ M" },
+      { "label": "D", "text": "2.44 M" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "By Henry's Law, gas solubility is directly proportional to partial pressure (S₁/P₁ = S₂/P₂): S₂ = S₁ × (P₂/P₁) = 48.4 M × (0.20 atm / 1.0 atm) = 9.68 M. [Source Data Note: Physically, O₂ solubility in water at 0°C, 1 atm is ~48.4 mL/L (~2.16 × 10⁻³ M); the source exam prints '48.4 mole per liter' directly, yielding 9.68 M.]"
+  },
+  {
+    "questionNumber": 20,
+    "grade": "Grade 10",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "easy",
+    "prompt": "Which one of the following does NOT explain the chemical properties of acidic oxides? Acidic oxides react with:",
+    "options": [
+      { "label": "A", "text": "acids to form salt and water." },
+      { "label": "B", "text": "basic oxides to form salts." },
+      { "label": "C", "text": "water to form acids." },
+      { "label": "D", "text": "base to form salt and water." }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Acidic oxides (non-metal oxides like CO₂, SO₃, P₄O₁₀) react with water to yield acids, with bases to form salt + water, and with basic oxides to form salts. Because they are acidic themselves, they do NOT undergo neutralization with acids."
+  },
+  {
+    "questionNumber": 21,
+    "grade": "Grade 9",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "What is the electronic configuration of an element with atomic number of 19, on the main energy levels?",
+    "options": [
+      { "label": "A", "text": "2, 8, 7, 2" },
+      { "label": "B", "text": "2, 8, 9" },
+      { "label": "C", "text": "2, 9, 8" },
+      { "label": "D", "text": "2, 8, 8, 1" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Potassium (Z = 19) has subshell configuration 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ because the 4s orbital is lower in energy than 3d. Grouping by principal shells (K, L, M, N) gives 2, 8, 8, 1."
+  },
+  {
+    "questionNumber": 22,
+    "grade": "Grade 12",
+    "unit": 5,
+    "chapterOrder": 5,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "easy",
+    "prompt": "Recently, Lake Tana was invaded by a surface water plant commonly known as \"Emboch\". Which one of the following describes this phenomenon?",
+    "options": [
+      { "label": "A", "text": "Industrial pollution" },
+      { "label": "B", "text": "Water pollution" },
+      { "label": "C", "text": "Soil pollution" },
+      { "label": "D", "text": "Air pollution" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The proliferation of invasive water hyacinth ('Emboch', Eichhornia crassipes) in Lake Tana—often fueled by nutrient eutrophication—blocks sunlight, lowers dissolved oxygen, and degrades aquatic ecosystems, constituting severe water pollution."
+  },
+  {
+    "questionNumber": 23,
+    "grade": "Grade 9",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "Which one of the following philosophers believed that matter is NOT continuous?",
+    "options": [
+      { "label": "A", "text": "Plato" },
+      { "label": "B", "text": "Democritus" },
+      { "label": "C", "text": "Empedocles" },
+      { "label": "D", "text": "Aristotle" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Ancient Greek philosopher Democritus (~400 BCE) proposed the discontinuous (particulate) theory of matter—claiming matter consists of tiny, indivisible particles called 'atomos'—in contrast to Aristotle's continuous four-element view."
+  },
+  {
+    "questionNumber": 24,
+    "grade": "Grade 10",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "easy",
+    "prompt": "Which of the following oxides has oxygen with negative one (−1) oxidation state in its molecule?",
+    "options": [
+      { "label": "A", "text": "Basic oxide" },
+      { "label": "B", "text": "Super oxide" },
+      { "label": "C", "text": "Acidic oxide" },
+      { "label": "D", "text": "Peroxide" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Oxidation state of oxygen by oxide class: normal basic/acidic oxides (O²⁻) = −2; peroxides (O₂²⁻, e.g., H₂O₂, Na₂O₂) = −1; superoxides (O₂⁻, e.g., KO₂) = −1/2."
+  },
+  {
+    "questionNumber": 25,
+    "grade": "Grade 9",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "easy",
+    "prompt": "Combustion of methane results in a release of heat. Which of the following statements describe these chemical phenomena? The release of heat is attributed to the energy change:",
+    "options": [
+      { "label": "A", "text": "due to the emission of light." },
+      { "label": "B", "text": "that accompanies the reaction process." },
+      { "label": "C", "text": "that resists changes in the reaction process." },
+      { "label": "D", "text": "due to the absorption of light." }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Combustion of methane (CH₄ + 2O₂ → CO₂ + 2H₂O + heat) is an exothermic chemical change in which the energy released when forming strong C=O and O–H product bonds exceeds the energy required to break reactant bonds—an inherent enthalpy change (ΔH < 0) accompanying the reaction."
+  },
+  {
+    "questionNumber": 26,
+    "grade": "Grade 12",
+    "unit": 3,
+    "chapterOrder": 4,
+    "domain": "Organic Chemistry & Polymers",
+    "difficulty": "easy",
+    "prompt": "Which one of the following is a synthetic polymer?",
+    "options": [
+      { "label": "A", "text": "Teflon" },
+      { "label": "B", "text": "Enzymes" },
+      { "label": "C", "text": "Starch" },
+      { "label": "D", "text": "Cotton" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Teflon (polytetrafluoroethylene, PTFE, made from CF₂=CF₂) is a man-made synthetic addition polymer. Enzymes (proteins), starch (polysaccharide), and cotton (cellulose) are all natural biopolymers."
+  },
+  {
+    "questionNumber": 27,
+    "grade": "Grade 11",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "medium",
+    "prompt": "Which one of the following is a polar covalent molecule?",
+    "options": [
+      { "label": "A", "text": "CO₂" },
+      { "label": "B", "text": "CCl₄" },
+      { "label": "C", "text": "CH₄" },
+      { "label": "D", "text": "SO₂" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "SO₂ has one lone pair on the central sulfur atom (AX₂E₁), giving it a bent/V-shaped geometry where the two S=O bond dipoles do NOT cancel, creating a net molecular dipole (polar). CO₂ (linear), CCl₄ (tetrahedral), and CH₄ (tetrahedral) are symmetric and nonpolar."
+  },
+  {
+    "questionNumber": 28,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "medium",
+    "prompt": "Consider the following electrochemical reaction:\nCu(s) + 2Ce⁴⁺(aq) ⇌ Cu²⁺(aq) + 2Ce³⁺(aq)\nWhich of the following effects increases the cell potential of the reaction?",
+    "options": [
+      { "label": "A", "text": "Decreasing concentration of Cu(s)" },
+      { "label": "B", "text": "Increasing concentration of Cu²⁺" },
+      { "label": "C", "text": "Increasing concentration of Ce³⁺" },
+      { "label": "D", "text": "Increasing concentration of Ce⁴⁺" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "By the Nernst equation, E = E° − (0.0592/2) log([Cu²⁺][Ce³⁺]² / [Ce⁴⁺]²). Increasing reactant [Ce⁴⁺] lowers the reaction quotient Q, making log(Q) smaller/more negative and thereby INCREASING cell potential E. (Pure solid Cu(s) has activity 1 and does not enter Q.)"
+  },
+  {
+    "questionNumber": 29,
+    "grade": "Grade 12",
+    "unit": 5,
+    "chapterOrder": 5,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "medium",
+    "prompt": "In this schematic diagram, what are the compounds represented by letters A, B and C, respectively?",
+    "options": [
+      { "label": "A", "text": "SO₂, H₂SO₄ and SO₄²⁻" },
+      { "label": "B", "text": "SO₃, SO₂ and H₂SO₄" },
+      { "label": "C", "text": "SO₂, SO₃ and H₂SO₄" },
+      { "label": "D", "text": "SO₂, H₂SO₄ and SO₃" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Contact Process stages: (A) Sulfur burner/furnace burns S in dry air to produce SO₂; (B) Catalytic converter oxidizes 2SO₂ + O₂ ⇌ 2SO₃ over V₂O₅ at 450–550°C; (C) Absorption tower & dilution convert SO₃ via oleum (H₂S₂O₇) into concentrated H₂SO₄. Order: SO₂, SO₃, and H₂SO₄.",
+    "diagramFile": "q29_orig.png"
+  },
+  {
+    "questionNumber": 30,
+    "grade": "Grade 10",
+    "unit": 4,
+    "chapterOrder": 5,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "medium",
+    "prompt": "Which one of the following is an alloy of 87% copper, 10% tin and 3% zinc?",
+    "options": [
+      { "label": "A", "text": "Solder" },
+      { "label": "B", "text": "Gun metal" },
+      { "label": "C", "text": "Bronze" },
+      { "label": "D", "text": "Gold alloys" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Gunmetal (a type of red brass/bronze alloy used historically for cannons, gears, and valves) has a classic composition of ~87–88% Cu, 10% Sn, and 2–3% Zn. (Solder is Pb/Sn; standard bronze is Cu/Sn.)"
+  },
+  {
+    "questionNumber": 31,
+    "grade": "Grade 12",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "easy",
+    "prompt": "What is the pH of a solution when the concentration of hydroxide ion is 1.0 × 10⁻⁹ M?",
+    "options": [
+      { "label": "A", "text": "5" },
+      { "label": "B", "text": "1.8" },
+      { "label": "C", "text": "9" },
+      { "label": "D", "text": "7" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Given [OH⁻] = 1.0 × 10⁻⁹ M: pOH = −log(1.0 × 10⁻⁹) = 9. At 25°C, pH + pOH = 14 ⇒ pH = 14 − 9 = 5 (acidic solution)."
+  },
+  {
+    "questionNumber": 32,
+    "grade": "Grade 11",
+    "unit": 3,
+    "chapterOrder": 5,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "A chemistry teacher designed to fill three similar balloons with three different gases to compare the rate of diffusion of the gases. He/she filled the first balloon with helium gas, the second with hydrogen gas and the third with oxygen gas. Which balloon do you think fill first?",
+    "options": [
+      { "label": "A", "text": "Second balloon" },
+      { "label": "B", "text": "Third balloon" },
+      { "label": "C", "text": "First balloon" },
+      { "label": "D", "text": "First and second balloon fills equal" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "By Graham's Law of Diffusion, rate ∝ 1/√M (inversely proportional to the square root of molar mass). Comparing molar masses: H₂ = 2 g/mol (second balloon), He = 4 g/mol (first balloon), O₂ = 32 g/mol (third balloon). Hydrogen is lightest, diffuses fastest, and fills the second balloon first."
+  },
+  {
+    "questionNumber": 33,
+    "grade": "Grade 9",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "Oxygen reacts with sulfur to form sulfur dioxide. Experimentally, it was formed that the total mass of the reactants (oxygen and sulfur) is equal to the mass of the product (sulfur dioxide). Which of the following laws illustrate this experiment? The law of:",
+    "options": [
+      { "label": "A", "text": "constant composition" },
+      { "label": "B", "text": "conservation of mass" },
+      { "label": "C", "text": "multiple proportions" },
+      { "label": "D", "text": "definite proportions" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Antoine Lavoisier's Law of Conservation of Mass states that matter is neither created nor destroyed during an ordinary chemical reaction, so total mass of reactants equals total mass of products."
+  },
+  {
+    "questionNumber": 34,
+    "grade": "Grade 9",
+    "unit": 1,
+    "chapterOrder": 5,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "Which of the following is formed from the combinations of two or more substances with at least two visible phases?",
+    "options": [
+      { "label": "A", "text": "Heterogeneous mixture" },
+      { "label": "B", "text": "Compound" },
+      { "label": "C", "text": "Homogeneous mixture" },
+      { "label": "D", "text": "Solution" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "A heterogeneous mixture (e.g., sand in water, oil and water) has non-uniform composition with two or more physically distinct, visible phases. Homogeneous mixtures (solutions) exhibit only a single uniform phase."
+  },
+  {
+    "questionNumber": 35,
+    "grade": "Grade 11",
+    "unit": 3,
+    "chapterOrder": 5,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "medium",
+    "prompt": "If a 50 cm³ sample of gas exerts a pressure of 60.0 kPa at 35°C, what volume will it occupy at STP (0°C and 1 atm) in cm³? (1 atm = 101.325 kPa)",
+    "options": [
+      { "label": "A", "text": "226.86" },
+      { "label": "B", "text": "234.0" },
+      { "label": "C", "text": "26.24" },
+      { "label": "D", "text": "265.0" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Using the Combined Gas Law (P₁V₁/T₁ = P₂V₂/T₂): P₁ = 60.0 kPa, V₁ = 50 cm³, T₁ = 35 + 273.15 = 308.15 K; at STP, P₂ = 101.325 kPa, T₂ = 273.15 K. Solving: V₂ = (60.0 × 50 × 273.15) / (101.325 × 308.15) = 819,450 / 31,223.3 ≈ 26.24 cm³."
+  },
+  {
+    "questionNumber": 36,
+    "grade": "Grade 12",
+    "unit": 3,
+    "chapterOrder": 4,
+    "domain": "Organic Chemistry & Polymers",
+    "difficulty": "medium",
+    "prompt": "The following polymer is prepared by condensation polymerization. What are the monomers for this condensation polymer?",
+    "options": [
+      { "label": "A", "text": "Adipic acid and hexamethylene diamine" },
+      { "label": "B", "text": "Ethylene glycol and terephthalic acid" },
+      { "label": "C", "text": "Ethylene glycol and adipic acid" },
+      { "label": "D", "text": "Terephthalic acid and hexamethylene diamine" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The repeating unit contains a para-substituted benzene dicarboxylate ring (from terephthalic acid) linked by ester bonds (–COO–) to a two-carbon –CH₂–CH₂–O– chain (from ethylene glycol, HO–CH₂–CH₂–OH), forming the polyester PET (Dacron). (Option A forms Nylon-6,6.)",
+    "diagramFile": "q36_orig.png"
+  },
+  {
+    "questionNumber": 37,
+    "grade": "Grade 11",
+    "unit": 6,
+    "chapterOrder": 6,
+    "domain": "Organic Chemistry & Polymers",
+    "difficulty": "easy",
+    "prompt": "Which of the following is the molecular formula of 2-hexanol?",
+    "options": [
+      { "label": "A", "text": "CH₃CH₂CH₂CH₂CH(OH)CH₃" },
+      { "label": "B", "text": "CH₃CH₂CH₂CH₂C(OH)₂CH₃" },
+      { "label": "C", "text": "CH₃CH₂CH₂C(OH)₂CH₂CH₃" },
+      { "label": "D", "text": "CH₃CH₂CH₂CH₂CH₂CH₂OH" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "2-Hexanol is a 6-carbon saturated chain ('hexan-') bearing a single hydroxyl group ('-ol') at carbon-2 (numbering from the right end: C1 is CH₃, C2 is CH(OH)). Option D is 1-hexanol; B and C contain two –OH groups (gem-diols). [Editorial Note: Strictly speaking, the options display condensed structural formulas rather than the molecular formula C₆H₁₄O.]"
+  },
+  {
+    "questionNumber": 38,
+    "grade": "Grade 11",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "Crystalline solids are classified as covalent, ionic, molecular and metallic crystals. Which of the following is an example of a metallic crystal?",
+    "options": [
+      { "label": "A", "text": "Diamond" },
+      { "label": "B", "text": "Gold" },
+      { "label": "C", "text": "KCl" },
+      { "label": "D", "text": "CaCO₃" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Gold (Au) consists of positive metal cations embedded in a delocalized sea of valence electrons (metallic bonding), forming a metallic crystal. Diamond is a covalent network crystal; KCl and CaCO₃ are ionic crystals."
+  },
+  {
+    "questionNumber": 39,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "easy",
+    "prompt": "A Grade-12 student is allowed to set-up a Zn-Cu cell containing 1.0 M ZnSO₄ solution and 1.0 M CuSO₄ solution to measure a cell potential using a voltmeter. What will be the reading of the voltmeter for his/her experiment?",
+    "options": [
+      { "label": "A", "text": "0.34 V" },
+      { "label": "B", "text": "0.76 V" },
+      { "label": "C", "text": "0.42 V" },
+      { "label": "D", "text": "1.1 V" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "At standard conditions (1.0 M, 25°C): E°(Cu²⁺/Cu) = +0.34 V (cathode) and E°(Zn²⁺/Zn) = −0.76 V (anode). Therefore, E°_cell = E°_cathode − E°_anode = (+0.34 V) − (−0.76 V) = +1.10 V."
+  },
+  {
+    "questionNumber": 40,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "easy",
+    "prompt": "Which of the following factors does NOT affect preferential discharge?",
+    "options": [
+      { "label": "A", "text": "Nature of ions" },
+      { "label": "B", "text": "Nature of electrodes" },
+      { "label": "C", "text": "Thickness of the electrodes" },
+      { "label": "D", "text": "Concentration of ions" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "Preferential discharge of competing ions during electrolysis depends on three factors: (1) position in the electrochemical series (nature of ions), (2) relative concentration of ions, and (3) nature of the electrodes (inert vs. active). Physical electrode thickness does not alter discharge preference."
+  },
+  {
+    "questionNumber": 41,
+    "grade": "Grade 9",
+    "unit": 3,
+    "chapterOrder": 2,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "A given element 'M' has atomic number of 20. What is the common ion form of this element after ionization process?",
+    "options": [
+      { "label": "A", "text": "M⁺" },
+      { "label": "B", "text": "M²⁺" },
+      { "label": "C", "text": "M⁻" },
+      { "label": "D", "text": "M²⁻" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Atomic number 20 is Calcium (Ca: 2, 8, 8, 2), an alkaline earth metal in Group IIA. Losing its 2 outer 4s² electrons yields the noble-gas configuration of Argon and forms a doubly charged cation, M²⁺ (Ca²⁺)."
+  },
+  {
+    "questionNumber": 42,
+    "grade": "Grade 9",
+    "unit": 3,
+    "chapterOrder": 2,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "Which one of the following periods, is the short period in the modern periodic table?",
+    "options": [
+      { "label": "A", "text": "Period 5" },
+      { "label": "B", "text": "Period 3" },
+      { "label": "C", "text": "Period 4" },
+      { "label": "D", "text": "Period 6" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "In the modern periodic table, Period 1 (2 elements — very short), Period 2 (8 elements — short), and Period 3 (8 elements — short) contain no d-block transition metals. Periods 4 and 5 (18 elements) are long periods, and Period 6 (32 elements) is a very long period."
+  },
+  {
+    "questionNumber": 43,
+    "grade": "Grade 9",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "What is the reaction type that involves the breaking down of a single compound into two or more components?",
+    "options": [
+      { "label": "A", "text": "Decomposition reaction" },
+      { "label": "B", "text": "Redox reaction" },
+      { "label": "C", "text": "Displacement reaction" },
+      { "label": "D", "text": "Combination reaction" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "A decomposition reaction follows the general form AB → A + B, where a single chemical compound breaks down into two or more simpler substances (elements or smaller compounds), typically driven by heat, light, or electricity."
+  },
+  {
+    "questionNumber": 44,
+    "grade": "Grade 9",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "A student carried out an experiment to test the reaction between silver nitrate solution and dilute hydrochloric acid under optimum reaction conditions. Which one of the following reactions will be obtained according to the law of conservation of mass?",
+    "options": [
+      { "label": "A", "text": "HCl(aq) + AgNO₃(aq) → AgCl(s) + HNO₃(l)" },
+      { "label": "B", "text": "HCl(aq) + AgNO₃(aq) → 2AgCl(s) + HNO₃(l)" },
+      { "label": "C", "text": "HCl(aq) + AgNO₃(aq) → AgCl(s) + 2HNO₃(l)" },
+      { "label": "D", "text": "2HCl(aq) + AgNO₃(aq) → AgCl(s) + HNO₃(l)" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Silver nitrate and hydrochloric acid react in a 1:1:1:1 molar ratio to precipitate white AgCl(s) and form HNO₃. Only Option A satisfies mass balance (1 H, 1 Cl, 1 Ag, 1 N, 3 O on both sides). [Editorial Note: HNO₃ is normally denoted (aq) in aqueous solution, though the source exam prints (l).]"
+  },
+  {
+    "questionNumber": 45,
+    "grade": "Grade 12",
+    "unit": 5,
+    "chapterOrder": 5,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "easy",
+    "prompt": "Which of the following is a non-renewable natural resource?",
+    "options": [
+      { "label": "A", "text": "Cotton" },
+      { "label": "B", "text": "Gold" },
+      { "label": "C", "text": "Silk" },
+      { "label": "D", "text": "Wood" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Gold is a finite metallic mineral deposit formed over geological timescales that cannot regenerate once mined (non-renewable). Cotton, silk, and wood are biological products that can be replenished sustainably."
+  },
+  {
+    "questionNumber": 46,
+    "grade": "Grade 11",
+    "unit": 5,
+    "chapterOrder": 4,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "easy",
+    "prompt": "Consider the following equilibrium reaction:\naA + bB ⇌ cC + dD\nWhich of the following is CORRECT about the given reaction?",
+    "options": [
+      { "label": "A", "text": "Removing both reactants and products decrease the value of Kc." },
+      { "label": "B", "text": "Adding products to the system decreases the value of Kc." },
+      { "label": "C", "text": "Adding reactants to the system increases the value of Kc." },
+      { "label": "D", "text": "Kc is not affected by removing both reactants and products." }
+    ],
+    "correctAnswer": "D",
+    "explanation": "The equilibrium constant Kc depends ONLY on temperature. Adding or removing reactants or products shifts the equilibrium position (Le Chatelier's Principle) until the product-to-reactant ratio returns to the exact same value of Kc."
+  },
+  {
+    "questionNumber": 47,
+    "grade": "Grade 11",
+    "unit": 2,
+    "chapterOrder": 2,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "medium",
+    "prompt": "What is the molecular shape of phosphorus trichloride, PCl₃? (Atomic number P = 15, Cl = 17)",
+    "options": [
+      { "label": "A", "text": "Trigonal planar" },
+      { "label": "B", "text": "Trigonal pyramidal" },
+      { "label": "C", "text": "Square planar" },
+      { "label": "D", "text": "Tetrahedral" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Phosphorus has 5 valence electrons: 3 form single bonds with Cl atoms and 2 remain as 1 non-bonding lone pair (VSEPR notation AX₃E₁, tetrahedral electron-domain geometry). Lone-pair repulsion compresses the Cl–P–Cl bond angles (<109.5°), producing a trigonal pyramidal molecular shape."
+  },
+  {
+    "questionNumber": 48,
+    "grade": "Grade 11",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "easy",
+    "prompt": "Which of the following is CORRECT about the rate of reaction of reactant D?",
+    "options": [
+      { "label": "A", "text": "The rate for this reaction is constant at all points" },
+      { "label": "B", "text": "The instantaneous rate at point A is greater than at point B" },
+      { "label": "C", "text": "The instantaneous rate at point A is equal to that at point B" },
+      { "label": "D", "text": "The instantaneous rate at point A is less than at point B" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Instantaneous reaction rate equals the magnitude of the tangent slope (−d[D]/dt) at a given time. Because reactant concentration [D] is higher at point A, collisions are more frequent and the curve is much steeper than at point B — so Rate_A > Rate_B.",
+    "diagramFile": "q48_orig.png"
+  },
+  {
+    "questionNumber": 49,
+    "grade": "Grade 9",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Atomic Structure & Bonding",
+    "difficulty": "easy",
+    "prompt": "Neutron is one of the fundamental sub-atomic particles of an atom. What is the relative charge of a neutron in an atom?",
+    "options": [
+      { "label": "A", "text": "0" },
+      { "label": "B", "text": "+1" },
+      { "label": "C", "text": "−1" },
+      { "label": "D", "text": "+2" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "A neutron resides in the atomic nucleus with mass ≈ 1 amu and zero electrical charge (relative charge = 0). Protons carry +1 and electrons carry −1."
+  },
+  {
+    "questionNumber": 50,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "easy",
+    "prompt": "In the above voltaic cell, what does letter B represent?",
+    "options": [
+      { "label": "A", "text": "Cathode" },
+      { "label": "B", "text": "Voltmeter" },
+      { "label": "C", "text": "Anode" },
+      { "label": "D", "text": "Salt bridge" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "In a Zn–Cu voltaic cell, electrons flow externally from the Zn anode (A, oxidation: Zn → Zn²⁺ + 2e⁻) to the Cu electrode (B), where Cu²⁺ ions gain electrons and are reduced to Cu(s). Reduction always occurs at the Cathode (labeled B).",
+    "diagramFile": "q50_orig.png"
+  },
+  {
+    "questionNumber": 51,
+    "grade": "Grade 10",
+    "unit": 1,
+    "chapterOrder": 1,
+    "domain": "Organic Chemistry & Polymers",
+    "difficulty": "medium",
+    "prompt": "Consider the following structure: CH₃CH₂CH(CH₃)CH₂C≡CCH₂CH₃\nWhich one of the following is the IUPAC name for the given organic compound?",
+    "options": [
+      { "label": "A", "text": "2-Ethyl-6-heptyne" },
+      { "label": "B", "text": "6-Ethyl-3-heptyne" },
+      { "label": "C", "text": "3-Methyl-5-octyne" },
+      { "label": "D", "text": "6-Methyl-3-octyne" }
+    ],
+    "correctAnswer": "D",
+    "explanation": "Find the longest continuous carbon chain containing the triple bond: 8 carbons (octyne). Number from the end closest to the triple bond (right to left) so the triple bond gets the lowest locant (C3 rather than C5). The methyl substituent then sits at C6, giving 6-Methyl-3-octyne.",
+    "diagramFile": "q51_orig.png"
+  },
+  {
+    "questionNumber": 52,
+    "grade": "Grade 9",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Stoichiometry & Reactions",
+    "difficulty": "easy",
+    "prompt": "Which of the following reactions takes place in the above experiment?",
+    "options": [
+      { "label": "A", "text": "Decomposition reaction" },
+      { "label": "B", "text": "Direct combination reaction" },
+      { "label": "C", "text": "Double displacement reaction" },
+      { "label": "D", "text": "Single displacement reaction" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Heating iron filings with sulfur powder causes two elements to unite chemically into a single new compound, iron(II) sulfide: Fe(s) + S(s) → FeS(s). Two reactants forming one product is a direct combination (synthesis) reaction.",
+    "diagramFile": "q52_orig.png"
+  },
+  {
+    "questionNumber": 53,
+    "grade": "Grade 11",
+    "unit": 5,
+    "chapterOrder": 4,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "medium",
+    "prompt": "An equilibrium mixture contains 0.30 mol CO, 0.10 mol H₂, 0.020 mol H₂O and an unknown concentration of CH₄, in 1.0 L container at 1200 K. In this mixture, what is the molar concentration of CH₄ at equilibrium?\nCO(g) + 3H₂(g) ⇌ CH₄(g) + H₂O(g),   Kc = 3.92",
+    "options": [
+      { "label": "A", "text": "0.059 mol/L" },
+      { "label": "B", "text": "0.015 mol/L" },
+      { "label": "C", "text": "0.197 mol/L" },
+      { "label": "D", "text": "0.001 mol/L" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Since V = 1.0 L, molarities equal moles. Write Kc = ([CH₄][H₂O]) / ([CO][H₂]³) ⇒ 3.92 = ([CH₄] × 0.020) / ((0.30)(0.10)³) = (0.020 [CH₄]) / 0.0003. Solving: [CH₄] = (3.92 × 0.0003) / 0.020 = 0.001176 / 0.020 = 0.0588 ≈ 0.059 mol/L."
+  },
+  {
+    "questionNumber": 54,
+    "grade": "Grade 12",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "easy",
+    "prompt": "Which one of the following is the reason why hydrolysis of sodium carbonate gives a basic solution? This is due to",
+    "options": [
+      { "label": "A", "text": "CO₃²⁻ is hydrolyzed" },
+      { "label": "B", "text": "H⁺ is hydrolyzed" },
+      { "label": "C", "text": "OH⁻ is hydrolyzed" },
+      { "label": "D", "text": "Na⁺ is hydrolyzed" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Na₂CO₃ is a salt of a strong base (NaOH) and weak acid (H₂CO₃). Na⁺ is a spectator ion, whereas the conjugate base anion CO₃²⁻ hydrolyzes in water: CO₃²⁻(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + OH⁻(aq), generating OH⁻ ions that make the solution basic."
+  },
+  {
+    "questionNumber": 55,
+    "grade": "Grade 12",
+    "unit": 5,
+    "chapterOrder": 5,
+    "domain": "Inorganic & Industrial Chemistry",
+    "difficulty": "easy",
+    "prompt": "The thermal decomposition of calcium carbonate during the commercial preparation of lime (CaO) is given below:\nCaCO₃(s) → CaO(s) + CO₂(g)\nWhat is the atom economy for preparation of lime based on the above reaction? (Atomic masses of Ca = 40 g/mol, C = 12 g/mol, O = 16 g/mol)",
+    "options": [
+      { "label": "A", "text": "56%" },
+      { "label": "B", "text": "49.1%" },
+      { "label": "C", "text": "44%" },
+      { "label": "D", "text": "100%" }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Atom Economy = (Molar mass of desired product / Total molar mass of reactants) × 100. M(CaO) = 40 + 16 = 56 g/mol; M(CaCO₃) = 40 + 12 + 3(16) = 100 g/mol. Atom Economy = (56 / 100) × 100 = 56%."
+  },
+  {
+    "questionNumber": 56,
+    "grade": "Grade 11",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "hard",
+    "prompt": "The rate constant of a reaction increases by a factor of 4 when the temperature is increased from 300 K to 320 K. What is the approximate activation energy of the reaction? (R = 8.314 J/(mol·K), ln(4) ≈ 1.386)",
+    "options": [
+      { "label": "A", "text": "27.6 kJ/mol" },
+      { "label": "B", "text": "55.3 kJ/mol" },
+      { "label": "C", "text": "110.6 kJ/mol" },
+      { "label": "D", "text": "8.31 kJ/mol" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Apply the two-point Arrhenius equation: ln(k₂/k₁) = (Eₐ/R)(1/T₁ − 1/T₂). Substituting: 1.386 = (Eₐ/8.314)(1/300 − 1/320) = (Eₐ/8.314)(20/96000) = Eₐ / (8.314 × 4800). Therefore, Eₐ = 1.386 × 8.314 × 4800 = 55,311 J/mol ≈ 55.3 kJ/mol."
+  },
+  {
+    "questionNumber": 57,
+    "grade": "Grade 12",
+    "unit": 4,
+    "chapterOrder": 3,
+    "domain": "Electrochemistry",
+    "difficulty": "hard",
+    "prompt": "Calculate the electromotive force (EMF) of the cell Zn | Zn²⁺(0.01 M) || Cu²⁺(1.0 M) | Cu at 25°C. (E°_cell = 1.10 V)",
+    "options": [
+      { "label": "A", "text": "1.10 V" },
+      { "label": "B", "text": "1.04 V" },
+      { "label": "C", "text": "1.16 V" },
+      { "label": "D", "text": "1.22 V" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "For Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), n = 2 electrons transferred. Using the Nernst equation at 25°C: E = E° − (0.0592/n) log([Zn²⁺]/[Cu²⁺]) = 1.10 − (0.0592/2) log(0.01 / 1.0) = 1.10 − 0.0296(−2) = 1.10 + 0.0592 ≈ 1.16 V."
+  },
+  {
+    "questionNumber": 58,
+    "grade": "Grade 12",
+    "unit": 2,
+    "chapterOrder": 1,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "hard",
+    "prompt": "What is the pH of a buffer solution prepared by mixing 50.0 mL of 0.20 M CH₃COOH and 50.0 mL of 0.10 M NaOH? (Kₐ for CH₃COOH = 1.8 × 10⁻⁵)",
+    "options": [
+      { "label": "A", "text": "2.87" },
+      { "label": "B", "text": "4.74" },
+      { "label": "C", "text": "5.04" },
+      { "label": "D", "text": "9.26" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Initial moles: n(CH₃COOH) = 0.050 L × 0.20 M = 0.010 mol; n(NaOH) = 0.050 L × 0.10 M = 0.005 mol. Neutralization produces 0.005 mol CH₃COO⁻ (conjugate base) and leaves 0.010 − 0.005 = 0.005 mol CH₃COOH. Because [Base] = [Acid] (half-equivalence point), log([Base]/[Acid]) = log(1) = 0 ⇒ pH = pKₐ = −log(1.8 × 10⁻⁵) ≈ 4.74."
+  },
+  {
+    "questionNumber": 59,
+    "grade": "Grade 11",
+    "unit": 4,
+    "chapterOrder": 4,
+    "domain": "Equilibrium, Kinetics & Acids/Bases",
+    "difficulty": "hard",
+    "prompt": "Calculate the standard enthalpy of formation of liquid benzene C₆H₆ given the following standard enthalpies of combustion: C(s) = −394 kJ/mol, H₂(g) = −286 kJ/mol, C₆H₆(l) = −3268 kJ/mol.",
+    "options": [
+      { "label": "A", "text": "−46 kJ/mol" },
+      { "label": "B", "text": "+46 kJ/mol" },
+      { "label": "C", "text": "+3222 kJ/mol" },
+      { "label": "D", "text": "−3268 kJ/mol" }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Formation equation: 6C(s) + 3H₂(g) → C₆H₆(l). Using Hess's Law with combustion enthalpies: ΔH°_f = ΣΔH°_c(reactants) − ΣΔH°_c(products) = [6(−394) + 3(−286)] − (−3268) = [−2364 − 858] + 3268 = −3222 + 3268 = +46 kJ/mol (endothermic formation)."
+  },
+  {
+    "questionNumber": 60,
+    "grade": "Grade 12",
+    "unit": 1,
+    "chapterOrder": 4,
+    "domain": "Organic Chemistry & Polymers",
+    "difficulty": "medium",
+    "prompt": "Which of the following alkyl halides is most reactive towards an SN1 substitution reaction mechanism?",
+    "options": [
+      { "label": "A", "text": "1-Chlorobutane" },
+      { "label": "B", "text": "2-Chlorobutane" },
+      { "label": "C", "text": "2-Chloro-2-methylpropane" },
+      { "label": "D", "text": "Chloromethane" }
+    ],
+    "correctAnswer": "C",
+    "explanation": "SN1 reactivity is governed by the stability of the carbocation intermediate formed in the rate-determining ionization step: Tertiary (3°) > Secondary (2°) > Primary (1°) > Methyl. 2-Chloro-2-methylpropane (tert-butyl chloride) forms a highly stabilized 3° carbocation via inductive electron donation and hyperconjugation across three methyl groups. [Editorial Note: Source PDF printed 'SNI' for 'SN1'.]"
+  }
+]
